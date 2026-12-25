@@ -44,7 +44,7 @@ header p{color:#CBDCE5;max-width:60ch;margin:12px 0 0}
 .hb{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
 .top a{color:#CBDCE5;font-size:14px}
-.lang{background:#fff;color:#0F2E3C;border:0}
+.lang{background:#fff;color:#0F2E3C;border:0;font-family:'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,Inter,sans-serif}
 header .note{color:#9FB6BF;margin-top:14px}
 </style>
 <header><div class="wrap">
@@ -77,10 +77,11 @@ main{padding:24px 0 10px;display:grid;gap:18px}
 .row{display:grid;gap:8px;align-items:end}
 .r1{grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr) minmax(0,.9fr) 44px}
 .r2{grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr) 44px}
-.r3{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr) 44px}
+.r3{grid-template-columns:minmax(0,1.2fr) minmax(176px,1.1fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr) 44px}
+input[type=month]{padding-inline:8px}
 .hdr{font-size:12px;color:var(--mute);font-weight:700;align-items:end}
 .ml{display:none;font-size:12px;color:var(--mute);font-weight:700}.f{display:block}
-.x{padding:0;width:44px;color:var(--mute)}
+.x{padding:0;width:44px;color:var(--mute);display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .paste{display:none;margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:12px}
 .paste.on{display:block}
@@ -94,7 +95,7 @@ main{padding:24px 0 10px;display:grid;gap:18px}
 .out{margin-top:14px;border-radius:12px;padding:12px 14px;font-weight:600}
 .q .out{background:var(--nvbg)}.q.g .out{background:var(--grbg)}.q.r .out{background:var(--redbg)}
 .warn{color:light-dark(#8A4B00,#F2C27B);font-size:13px;margin-top:6px}
-@media(max-width:640px){.q{grid-template-columns:1fr}.side{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;column-gap:12px}.side .big{margin:0}.side small{grid-column:1/-1}.hdr.r1,.hdr.r2,.hdr.r3{display:none}#a1 .r1,#a3 .r3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;padding:10px}.ml{display:block}#a1 .f0,#a3 .f0,#a3 .f1{grid-column:1/-1}#a3 .f4{grid-column:1/-1}#a1 .x,#a3 .x{grid-column:1/-1;width:100%}#a1 .x::after,#a3 .x::after{content:attr(data-lbl);margin-inline-start:6px;font-size:14px}}
+@media(max-width:640px){.q{grid-template-columns:1fr}.side{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;column-gap:12px}.side .big{margin:0}.side small{grid-column:1/-1}.hdr.r1,.hdr.r2,.hdr.r3{display:none}#a1 .r1,#a3 .r3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;padding:10px}#a2 .r2{grid-template-columns:minmax(0,1fr) 44px;border:1px solid var(--line);border-radius:12px;padding:10px;align-items:end}#a2 .f0{grid-column:1/-1}.ml{display:block}#a1 .f0,#a3 .f0,#a3 .f1{grid-column:1/-1}#a3 .f4{grid-column:1/-1}#a1 .x,#a3 .x{grid-column:1/-1;width:100%}#a1 .x::after,#a3 .x::after{content:attr(data-lbl);margin-inline-start:6px;font-size:14px}}
 </style>
 <main class="wrap">
 
@@ -108,7 +109,7 @@ main{padding:24px 0 10px;display:grid;gap:18px}
 <div class="rows" id="a1"></div>
 <div class="acts"><button type="button" id="add1" data-i="add1"></button><button type="button" data-p="p1" data-i="pasteB"></button></div>
 <div class="paste" id="p1"><label class="note" for="p1t" data-i="paste1"></label><textarea id="p1t" placeholder="Chiller CH-02	4	12000"></textarea><div class="acts"><button type="button" data-ok="a1" data-i="pasteOk"></button><button type="button" data-p="p1" data-i="cancel"></button></div></div>
-<div class="two" style="margin-top:12px"><div><label for="thr" data-i="thrL"></label><input id="thr" type="number" min="1" step="1" inputmode="numeric"></div></div>
+<div class="two" style="margin-top:12px"><div><label for="thr" data-i="thrL"></label><input id="thr" type="number" min="1" step="1" inputmode="numeric" aria-describedby="thrN"><div class="note" id="thrN" role="status"></div></div></div>
 <div class="out" id="o1" aria-live="polite"></div>
 </div></section>
 
@@ -159,6 +160,14 @@ main{padding:24px 0 10px;display:grid;gap:18px}
 @media(max-width:640px){.mb{grid-template-columns:minmax(0,1fr) auto}.mb .tr{grid-column:1/-1;grid-row:2}}
 .sum pre{white-space:pre-wrap;background:rgba(0,0,0,.18);border-radius:12px;padding:14px;font:inherit;font-size:14px;line-height:1.6;margin:0 0 12px}
 .sum button{background:#fff;color:#0F2E3C;border:0}
+.oacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.oacts button{min-height:48px;padding:0 20px;font-size:16px}
+.sum .oacts #preview{background:#fff;color:#0F2E3C;font-weight:800}
+.sum .oacts #copy,.sum .oacts #print{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.75);font-weight:700}
+.sum .oacts #copy:hover,.sum .oacts #print:hover{background:rgba(255,255,255,.12)}
+#cmsg{display:block;min-height:0;margin-top:6px}
+@media(max-width:640px){.oacts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.oacts #preview{grid-column:1/-1}.oacts button{width:100%;padding:0 10px}}
+@media(max-width:374px){.oacts{grid-template-columns:1fr}}
 .sum .note{color:#CBE9DF;margin-top:12px}
 .sum details{margin-top:16px;color:#DDF3EA;font-size:14px}
 .sum summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
@@ -172,7 +181,7 @@ main{padding:24px 0 10px;display:grid;gap:18px}
 <div class="money"><h3 data-i="mH"></h3><div id="mbars"></div><div class="mnote" data-i="mN"></div></div>
 <div class="cards"><div><b data-i="k1"></b><span id="c1"></span></div><div><b data-i="k2"></b><span id="c2"></span></div><div><b data-i="k3"></b><span id="c3"></span></div></div>
 <pre id="brief"></pre>
-<button id="copy" type="button" data-i="copy"></button> <button id="preview" type="button" data-i="preview"></button> <button id="print" type="button" data-i="print"></button> <span id="cmsg" role="status"></span>
+<div class="oacts"><button id="preview" type="button" data-i="preview"></button><button id="copy" type="button" data-i="copy"></button><button id="print" type="button" data-i="print"></button></div><span id="cmsg" role="status"></span>
 <details><summary data-i="privH"></summary><ul id="privL"></ul></details>
 <div class="note"><span data-i="sig"></span> <a href="https://www.linkedin.com/in/mohamed-alsaiiad/" target="_blank" rel="noopener" data-i="follow"></a></div>
 </div></section>
@@ -218,7 +227,7 @@ body.pv #report{display:block;position:fixed;inset:0;z-index:50;background:rgba(
 #report .rp-bar button{background:#fff;color:#0F2E3C;border:0}
 #report .rp-bar button:first-child{background:#3FBF93;color:#0B2430}
 #report .rp-page{background:#fff;color:#0F2E3C;max-width:794px;margin:0 auto 24px;padding:28px 30px;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.35);font-size:12px;line-height:1.5}
-@media(max-width:640px){#report .rp-page{padding:16px 14px;font-size:11px}#report .kp{grid-template-columns:1fr!important}#report .g2{grid-template-columns:1fr!important}#report .mr{grid-template-columns:1fr auto!important}#report .mr .tr{grid-column:1/-1;grid-row:2}}
+@media screen and (max-width:640px){#report .rp-page{padding:16px 14px;font-size:13px}#report .kp{grid-template-columns:1fr!important}#report .g2{grid-template-columns:1fr!important}#report .mr{grid-template-columns:1fr auto!important}#report .mr .tr{grid-column:1/-1;grid-row:2}}
 @media print{
  @page{size:A4;margin:11mm}
  html,body{background:#fff!important;color:#0F2E3C!important}
@@ -235,7 +244,7 @@ body.pv #report{display:block;position:fixed;inset:0;z-index:50;background:rgba(
 const $=i=>document.getElementById(i);
 const T={
 en:{h1:'Your 2027 budget is already written in your <span>2026 work orders</span>',intro:'Put your 2026 numbers in the three sections below, or paste them from Excel. The findings at the bottom update as you type, ready to copy into your budget notes.',curL:'Currency',reset:'Reset to sample',clear:'Clear my data',banner:'If you see a notice above this page saying others may see what you submit: that is a general notice from the hosting site. This page has no shared storage.',privacy:'Sample numbers are illustrative. Replace them with your own. What you type is kept only in this browser and is not sent anywhere.',
-k1:'REPEAT FAULTS',k2:'UNPLANNED WORK',k3:'DEFERRED REPAIRS',u1:'assets above the line',u2:'of tracked hours',u3:'added by waiting so far',
+k1:'REPEAT FAULTS',k2:'UNPLANNED WORK',k3:'DEFERRED REPAIRS',u1:'assets above the line',u2:'of tracked hours',u3:'added by waiting so far',u3n:'below the original quotes',title:'2027 maintenance budget review',thrBad:'The flag line must be 1 or more, so 2 is used.',q1f:t=>`Which assets had the same fault more than ${t===1?'once':t===2?'twice':t+' times'}?`,rK3n:'Below the original quotes',
 q1:'Which assets had the same fault more than twice?',q2:'What share of maintenance hours went to unplanned jobs?',q3:'Which deferred repairs cost more now?',look:'LOOK IN',
 l1:'Work order history by asset ID.',ex1:'Same fault means the same failure on the same asset, for example the same compressor tripping on high pressure, not every call on that asset.',
 l2:'Labor hours by job type, site and asset.',l3:"The original quote and today's estimate for the same repair.",
@@ -252,7 +261,7 @@ privH:'How your data is handled',priv:['The numbers you type stay in this page a
 cleared:'Your data was cleared. Sample numbers are shown.',
 sig:'Mohamed Alsaiiad · Operations & Maintenance. Each finding is one input to the discussion. Which one leads depends on your site, your risks and your budget rules.',follow:'More on LinkedIn',
 noName:i=>`Asset ${i} (no name)`,item:(n,c,k)=>`${n} (${c}×${k?', '+k:''})`,
-o1:(n,t,l,by)=>n?`${n} asset${n>1?'s':''} had the same fault more than ${t} times${by?', ranked by repair cost':''}: ${l}. Find the cause before you approve a replacement.`:`No asset had the same fault more than ${t} times in what you entered.`,
+o1:(n,t,l,by)=>n?`${n} asset${n>1?'s':''} had the same fault more than ${t===1?'once':t===2?'twice':t+' times'}${by?', ranked by repair cost':''}: ${l}. Find the cause before you approve a replacement.`:`No asset had the same fault more than ${t===1?'once':t===2?'twice':t+' times'} in what you entered.`,
 o1c:a=>` Their repairs cost ${a} in 2026.`,
 o2:(u,tot,sh,neg,T)=>T?`${u} of ${tot} tracked hours (${sh}%) went to unplanned jobs.${neg?' Negative hours were counted as zero.':''}`:'Enter planned and unplanned hours.',
 o2b:(nm,h,p)=>` The biggest share came from ${nm}: ${h} hours, ${p}% of unplanned hours.`,o2n:' Split them by site and asset to see which ones pull the team off plan.',
@@ -263,7 +272,7 @@ top:(nm,amt,p,m)=>`Largest increase: ${nm}, +${amt} (+${p}%)${m!=null?` after ${
 c1s:(n,t)=>n?`${n} above ${t}×`:'None flagged',c2s:s=>`${s}% unplanned`,c3s:a=>`${a} so far`,
 brief:'2027 budget prep: three findings from our 2026 records',b:['Repeat faults','Unplanned work','Deferred repairs']},
 ar:{h1:'ميزانية 2027 مكتوبة بالفعل في <span>أوامر عمل 2026</span>',intro:'أدخل أرقام 2026 في الأقسام الثلاثة أو الصقها من Excel. تتحدث النتائج في أسفل الصفحة أثناء الكتابة، وتكون جاهزة للنسخ في ملاحظات الميزانية.',curL:'العملة',reset:'العودة للأرقام التجريبية',clear:'مسح بياناتي',banner:'إذا ظهر أعلى الصفحة تنبيه بأن الآخرين قد يرون ما ترسله، فهو تنبيه عام من موقع الاستضافة. هذه الصفحة لا تستخدم أي تخزين مشترك.',privacy:'الأرقام الحالية أمثلة توضيحية، استبدلها بأرقامك. ما تكتبه يُحفظ في هذا المتصفح فقط ولا يُرسل إلى أي جهة.',
-k1:'الأعطال المتكررة',k2:'العمل غير المخطط',k3:'الإصلاحات المؤجلة',u1:'أصول تجاوزت الحد',u2:'من الساعات المسجلة',u3:'زيادة سببها الانتظار حتى الآن',
+k1:'الأعطال المتكررة',k2:'العمل غير المخطط',k3:'الإصلاحات المؤجلة',u1:'أصول تجاوزت الحد',u2:'من الساعات المسجلة',u3:'زيادة سببها الانتظار حتى الآن',u3n:'أقل من العروض الأصلية',title:'مراجعة ميزانية الصيانة 2027',thrBad:'يجب أن يكون الحد 1 أو أكثر، لذلك يُستخدم 2.',q1f:t=>`أي الأصول تكرر فيها العطل نفسه أكثر من ${arT(t)}؟`,rK3n:'أقل من العروض الأصلية',
 q1:'أي الأصول تكرر فيها العطل نفسه أكثر من مرتين؟',q2:'ما نسبة ساعات الصيانة التي ذهبت لأعمال غير مخططة؟',q3:'أي الإصلاحات المؤجلة أصبحت أغلى الآن؟',look:'ابحث في',
 l1:'سجل أوامر العمل حسب رمز الأصل.',ex1:'العطل نفسه يعني المشكلة نفسها على الأصل نفسه، مثل ضاغط يفصل كل مرة بسبب ارتفاع الضغط، وليس كل بلاغ على هذا الأصل.',
 l2:'ساعات العمل حسب نوع العمل والموقع والأصل.',l3:'عرض السعر الأصلي وتقدير اليوم للإصلاح نفسه.',
@@ -278,20 +287,21 @@ n3:'إذا كنت تعرف أن جزءًا من الفرق ضرر إضافي ف�
 sumH:'أي إجابة ستدخل بها اجتماع ميزانية 2027؟',mH:'المبالغ المرتبطة بكل نتيجة',mN:'كل عمود مدخل واحد لنقاش الميزانية. الساعات غير المخططة ليست كلها قابلة للتجنب، لذلك تظهر المبالغ الثلاثة جنبًا إلى جنب دون جمعها.',mNoHr:'أضف تكلفة ساعة العمل لإظهار هذا البند',hrL:'تكلفة ساعة العمل',mL:['إصلاح الأعطال المتكررة','العمل غير المخطط','انتظار الإصلاحات المؤجلة'],rTitle:'مراجعة ميزانية الصيانة 2027',rSub:'ثلاث نتائج من سجلات صيانة 2026',rDate:'تاريخ الإعداد',rCur:'العملة',rK1:'أصول بأعطال متكررة',rK2:'نسبة الساعات غير المخططة',rK3:'زيادة سببها الانتظار',rP1:'الأعطال المتكررة',rP2:'العمل غير المخطط',rP3:'الإصلاحات المؤجلة',rAsset:'الأصل',rTimes:'المرات',rCost:'تكلفة 2026',rSite:'أكبر المواقع والأصول (ساعات غير مخططة)',rPl:'مخطط',rUn:'غير مخطط',rRep:'الإصلاح',rOld:'العرض القديم',rNew:'تقدير اليوم',rChg:'التغير',rPrice:'تغير الأسعار',rDmg:'ضرر إضافي',rNone:'لا توجد بيانات',rNotes:'ملاحظات وقرارات',rDec:'القرار المطلوب في الاجتماع',rPrep:'إعداد',rAppr:'اعتماد',rFoot:'تم الإعداد بأداة مراجعة ميزانية 2027 المجانية من Mohamed Alsaiiad · mohamedalsaiiad.github.io/tools/budget-2027',rIll:'الأرقام كما أدخلها المستخدم.',print:'طباعة / حفظ PDF',preview:'معاينة التقرير',close:'إغلاق',pdate:'تاريخ الإعداد',copy:'نسخ الملاحظات',copied:'تم النسخ',copyFail:'حدّد النص أعلاه وانسخه',
 privH:'كيف يتم التعامل مع بياناتك',priv:['الأرقام التي تكتبها تبقى في هذه الصفحة وفي التخزين المحلي لهذا المتصفح. لا يوجد في الصفحة أي كود يرسلها، والمتصفح يمنعها من إرسال بيانات إلى مواقع أخرى.','صاحب الصفحة لا يستطيع رؤية ما تكتبه.','على جهاز مشترك، اضغط «مسح بياناتي» عند الانتهاء.','لمزيد من الحذر، استخدم رموز الأصول وأرقامًا تقريبية بدل أسماء العملاء أو قيم العقود الدقيقة.'],
 cleared:'تم مسح بياناتك، والأرقام المعروضة الآن تجريبية.',
-sig:'Mohamed Alsaiiad · Operations & Maintenance. كل نتيجة مدخل واحد للنقاش، وترتيب الأولوية يعتمد على موقعك والمخاطر وقواعد الميزانية لديك.',follow:'المزيد على LinkedIn',
-noName:i=>`أصل ${i} (بدون اسم)`,item:(n,c,k)=>`${n}: ${c} مرات${k?'، '+k:''}`,
-o1:(n,t,l,by)=>n?`عدد الأصول التي تكرر فيها العطل نفسه أكثر من ${t} مرات: ${n}${by?'، مرتبة حسب تكلفة الإصلاح':''}. ${l}. ابحث عن السبب قبل الموافقة على الاستبدال.`:`لا يوجد أصل تكرر فيه العطل نفسه أكثر من ${t} مرات في الأرقام المدخلة.`,
+sig:'\u2068Mohamed Alsaiiad · Operations & Maintenance\u2069. كل نتيجة مدخل واحد للنقاش، وترتيب الأولوية يعتمد على موقعك والمخاطر وقواعد الميزانية لديك.',follow:'المزيد على LinkedIn',
+noName:i=>`أصل ${i} (بدون اسم)`,item:(n,c,k)=>`${n}: ${arT(c)}${k?'، '+k:''}`,
+o1:(n,t,l,by)=>n?`عدد الأصول التي تكرر فيها العطل نفسه أكثر من ${arT(t)}: ${n}${by?'، مرتبة حسب تكلفة الإصلاح':''}. ${l}. ابحث عن السبب قبل الموافقة على الاستبدال.`:`لا يوجد أصل تكرر فيه العطل نفسه أكثر من ${arT(t)} في الأرقام المدخلة.`,
 o1c:a=>` تكلفة إصلاحها في 2026: ${a}.`,
 o2:(u,tot,sh,neg,T)=>T?`${u} من أصل ${tot} ساعة مسجلة (${sh}%) ذهبت لأعمال غير مخططة.${neg?' تم احتساب الساعات السالبة صفرًا.':''}`:'أدخل الساعات المخططة وغير المخططة.',
 o2b:(nm,h,p)=>` أكبر نصيب جاء من ${nm}: ${h} ساعة، أي ${p}% من الساعات غير المخططة.`,o2n:' قسّمها حسب الموقع والأصل لتعرف ما الذي يُخرج الفريق عن الخطة.',
 w2:(a,b)=>`مجموع التفصيل ${a} ساعة، وهو أكبر من ${b} ساعة غير مخططة في الأعلى.`,
-o3:(n,amt,up,top)=>n?`عدد الإصلاحات: ${n}. تقديرات اليوم ${up?'أعلى':'أقل'} من العروض الأصلية بمبلغ ${amt}. ${top}`:'أدخل إصلاحًا واحدًا على الأقل بالمبلغين.',
+o3:(n,amt,up,top)=>n?`في ${arR(n)}، تقديرات اليوم ${up?'أعلى':'أقل'} من العروض الأصلية بمبلغ ${amt}. ${top}`:'أدخل إصلاحًا واحدًا على الأقل بالمبلغين.',
 o3s:(p,d)=>` من هذه الزيادة: حوالي ${p} تغير في الأسعار و${d} ضرر إضافي.`,
-top:(nm,amt,p,m)=>`أكبر زيادة: ${nm}، بمبلغ ${amt} أي ${p}%${m!=null?` بعد ${m} ${m>2&&m<11?'أشهر':'شهرًا'}`:''}.`,noTop:'لا يوجد إصلاح زادت تكلفته عن العرض الأصلي.',
-c1s:(n,t)=>n?`${n} فوق ${t} مرات`:'لا يوجد',c2s:s=>`${s}% غير مخطط`,c3s:a=>`${a} حتى الآن`,
+top:(nm,amt,p,m)=>`أكبر زيادة: ${nm}، بمبلغ ${amt} أي ${p}%${m!=null?` بعد ${arM(m)}`:''}.`,noTop:'لا يوجد إصلاح زادت تكلفته عن العرض الأصلي.',
+c1s:(n,t)=>n?`${n} · أكثر من ${arT(t)}`:'لا يوجد',c2s:s=>`${s}% غير مخطط`,c3s:a=>`${a} حتى الآن`,
 brief:'تحضير ميزانية 2027: ثلاث نتائج من سجلات 2026',b:['الأعطال المتكررة','العمل غير المخطط','الإصلاحات المؤجلة']}};
 const SAR={a1:[['تشيلر CH-02',4,12000],['وحدة مناولة هواء AHU-03',2,3000],['مضخة P-07',3,18500],['مصعد L-01',1,900]],a2:[['الموقع أ / AHU-03',260],['الموقع ب / CH-02',190]],a3:[['تغيير حشوة برج التبريد','2026-02',38500,57000,6000],['ترقيع عزل السطح','2026-05',22000,26500,'']]};
 const SAMPLE={lang:'en',cur:'EGP',thr:2,a1:[['Chiller CH-02',4,12000],['AHU-03',2,3000],['Pump P-07',3,18500],['Lift L-01',1,900]],ph:1240,uh:760,hr:120,a2:[['Site A / AHU-03',260],['Site B / CH-02',190]],a3:[['Cooling tower fill replacement','2026-02',38500,57000,6000],['Roof membrane patching','2026-05',22000,26500,'']]};
+const arT=n=>n===1?'مرة واحدة':n===2?'مرتين':n>2&&n<11?n+' مرات':n+' مرة',arR=n=>n===1?'إصلاح واحد':n===2?'إصلاحين':n>2&&n<11?n+' إصلاحات':n+' إصلاحًا',arM=n=>n===1?'شهر':n===2?'شهرين':n>2&&n<11?n+' أشهر':n+' شهرًا';
 const KEY='yer27',cl=o=>JSON.parse(JSON.stringify(o));
 let S=cl(SAMPLE);
 const samp=lg=>lg==='ar'?SAR:SAMPLE;
@@ -307,14 +317,14 @@ const money=n=>fmt(n)+' '+(S.lang==='ar'?CUR[S.cur]||S.cur:S.cur);
 const iso=t=>'\u2068'+t+'\u2069';
 const sign=n=>S.lang==='ar'?(n>0?'زيادة ':n<0?'نقص ':''):(n>0?'+':n<0?'−':'');
 function months(d){d=dig(d).trim().replace(/\//g,'-');if(/^\d{4}-\d$/.test(d))d=d.replace(/-(\d)$/,'-0$1');if(!/^\d{4}-\d{2}$/.test(d))return null;const [y,m]=d.split('-').map(Number);const t=new Date();const mm=(t.getFullYear()-y)*12+(t.getMonth()+1-m);return mm>=0?mm:null}
-function texts(){const t=L();document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
+function texts(){const t=L();document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';document.title=t.title;
  document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v==='string'){if(e.dataset.i==='h1')e.innerHTML=v;else e.textContent=v}});
  $('privL').innerHTML=t.priv.map(x=>`<li>${esc(x)}</li>`).join('');
  $('lang').textContent=S.lang==='ar'?'English':'العربية';$('lang').lang=S.lang==='ar'?'en':'ar'}
 const COLS={a1:{h:t=>[t.hAsset,t.hTimes,t.hCost],y:['text','number','number'],c:'r1'},a2:{h:t=>[t.hSite,t.hUh],y:['text','number'],c:'r2'},a3:{h:t=>[t.c0,t.c1,t.c2,t.c3,t.c4],y:['text','month','number','number','number'],c:'r3'}};
-function draw(k){const t=L(),C=COLS[k],H=C.h(t);$(k).innerHTML=S[k].map((r,i)=>`<div class="row ${C.c}">${C.y.map((y,j)=>`<label class="f f${j}"><span class="ml">${esc(H[j])}</span><input aria-label="${esc(H[j])} ${i+1}" type="${y}"${y==='number'?' min="0" inputmode="decimal"':''}${y==='month'?' placeholder="2026-02"':''} data-t="${k}" data-i="${i}" data-k="${j}" value="${esc(r[j])}"></label>`).join('')}<button class="x" type="button" aria-label="${esc(t.rm)} ${i+1}" data-lbl="${esc(t.rm)}" data-del="${k}" data-n="${i}">✕</button></div>`).join('')}
+function draw(k){const t=L(),C=COLS[k],H=C.h(t);$(k).innerHTML=S[k].map((r,i)=>`<div class="row ${C.c}">${C.y.map((y,j)=>`<label class="f f${j}"><span class="ml">${esc(H[j])}</span><input aria-label="${esc(H[j])} ${i+1}" type="${y}"${y==='number'?' min="0" inputmode="decimal"':''}${y==='month'?' placeholder="2026-02"':''} data-t="${k}" data-i="${i}" data-k="${j}" value="${esc(r[j])}"></label>`).join('')}<button class="x" type="button" aria-label="${esc(t.rm)} ${i+1}" data-lbl="${esc(t.rm)}" data-del="${k}" data-n="${i}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>`).join('')}
 function calc(){const t=L();
- const tv=num(S.thr),thr=tv==null||tv<1?2:Math.floor(tv);
+ const tv=num(S.thr),thr=tv==null||tv<1?2:Math.floor(tv);$('t1').textContent=t.q1f(thr);$('thrN').textContent=tv!=null&&tv<1?t.thrBad:'';
  const fl=S.a1.map((r,i)=>({n:iso(String(r[0]??'').trim()||t.noName(i+1)),c:num(r[1])||0,k:num(r[2])})).filter(r=>r.c>thr);
  const by=fl.some(r=>r.k!=null&&r.k>0);
  fl.sort(by?(a,b)=>(b.k||0)-(a.k||0)||b.c-a.c:(a,b)=>b.c-a.c);
@@ -334,10 +344,10 @@ function calc(){const t=L();
  const inc=rs.filter(r=>r.d>0),dmg=inc.reduce((s,r)=>s+Math.min(r.dm,r.d),0),incSum=inc.reduce((s,r)=>s+r.d,0);
  $('s3').textContent=rs.length?(sum>0?'+':sum<0?'−':'')+fmt(Math.abs(sum)):'–';
  const t3=t.o3(rs.length,money(Math.abs(sum)),sum>=0,top&&top.d>0?t.top(top.n,money(top.d),top.p.toFixed(0),top.m):t.noTop)+(dmg>0&&incSum>0?t.o3s(money(incSum-dmg),money(dmg)):'');
- $('o3').textContent=t3;
+ $('o3').textContent=t3;document.querySelector('[data-i=u3]').textContent=rs.length&&sum<0?t.u3n:t.u3;
  $('c1').textContent=t.c1s(fl.length,thr);$('c2').textContent=tot?t.c2s(sh):'–';$('c3').textContent=rs.length?t.c3s(sign(sum)+money(Math.abs(sum))):'–';
 
- const hr=Math.max(0,num(S.hr)||0);const mv=[fcost,hr&&u?u*hr:null,Math.max(0,sum)],mc=['#62C0B4','#9FE3C8','#E8A39A'],mmax=Math.max(1,...mv.map(v=>v||0));
+ const hr=Math.max(0,num(S.hr)||0);const mv=[fcost,hr?u*hr:null,Math.max(0,sum)],mc=['#62C0B4','#9FE3C8','#E8A39A'],mmax=Math.max(1,...mv.map(v=>v||0));
  $('mbars').innerHTML=mv.map((v,i)=>`<div class="mb"><span>${esc(t.mL[i])}</span><div class="tr">${v?`<i style="width:${(v/mmax*100).toFixed(1)}%;background:${mc[i]}"></i>`:''}</div><b>${v==null?`<small style="font-weight:400">${esc(t.mNoHr)}</small>`:esc(money(v))}</b></div>`).join('');
  window.__R={fl,thr,fcost,by,p,u,tot,sh,bd,btop,bsum,rs,sum,incSum,dmg,top,t1,t2,t3,mv};
  fit();
@@ -357,10 +367,10 @@ function report(){const t=L(),R=window.__R;if(!R)return;const E=x=>esc(String(x)
  const more=R.fl.length-5,l1=R.fl.slice(0,5).map(r=>t.item(r.n,r.c,r.k?money(r.k):'')).join(S.lang==='ar'?'، ':', ')+(more>0?(S.lang==='ar'?` و${more} أخرى`:` and ${more} more`):''),n1=t.o1(R.fl.length,R.thr,l1,R.by)+(R.fl.length&&R.fcost>0?t.o1c(money(R.fcost)):'');
  const pr=R.incSum>0?(R.incSum-R.dmg)/R.incSum*100:0;
  $('report').innerHTML=`<div class="rp-bar"><button type="button" id="rpPrint">${t.print}</button><button type="button" id="rpClose">${t.close}</button></div><div class="rp-page">
- <div class="rh"><div><div class="rk">${t.rSub}</div><h1>${t.rTitle}</h1></div><div class="rm">${t.rDate}: ${ds}<br>${t.rCur}: ${E(S.lang==='ar'?CUR[S.cur]:S.cur)}</div></div>
- <div class="kp"><div class="k1"><b>${t.rK1}</b><span>${R.fl.length}</span><small>> ${R.thr}×${R.fcost>0?' · '+E(money(R.fcost)):''}</small></div>
+ <div class="rh"><div><div class="rk">${t.rSub}</div><h1>${t.rTitle}</h1></div><div class="rm">${t.rDate}: <bdi dir="ltr">${ds}</bdi><br>${t.rCur}: ${E(S.lang==='ar'?CUR[S.cur]:S.cur)}</div></div>
+ <div class="kp"><div class="k1"><b>${t.rK1}</b><span>${R.fl.length}</span><small>${S.lang==='ar'?'أكثر من '+arT(R.thr):'> '+R.thr+'×'}${R.fcost>0?' · '+E(money(R.fcost)):''}</small></div>
  <div class="k2"><b>${t.rK2}</b><span>${R.tot?R.sh+'%':'–'}</span><small>${fmt(R.u)} / ${fmt(R.tot)}</small></div>
- <div class="k3"><b>${t.rK3}</b><span>${R.rs.length?(R.sum>0?'+':R.sum<0?'−':'')+fmt(Math.abs(R.sum)):'–'}</span><small>${E(S.lang==='ar'?CUR[S.cur]:S.cur)}</small></div></div>
+ <div class="k3"><b>${R.rs.length&&R.sum<0?t.rK3n:t.rK3}</b><span>${R.rs.length?(R.sum>0?'+':R.sum<0?'−':'')+fmt(Math.abs(R.sum)):'–'}</span><small>${E(S.lang==='ar'?CUR[S.cur]:S.cur)}</small></div></div>
  <div class="pn mo"><h2>${t.mH}</h2>${R.mv.map((v,i)=>{const mx=Math.max(1,...R.mv.map(x=>x||0)),c=['#1E4656','#146B54','#7A2E2E'][i];return `<div class="mr"><span>${E(t.mL[i])}</span><div class="tr">${v?`<i style="width:${(v/mx*100).toFixed(1)}%;background:${c}"></i>`:''}</div><b>${v==null?`<small>${E(t.mNoHr)}</small>`:E(money(v))}</b></div>`}).join('')}<div class="mn">${t.mN}</div></div>
  <div class="pn"><h2 class="c1">01 · ${t.rP1}</h2><table><thead><tr><th>${t.rAsset}</th><th class="n">${t.rTimes}</th><th class="n">${t.rCost}</th><th></th></tr></thead><tbody>${rows1}${R.fl.length>8?`<tr><td colspan="4" class="mute">+${R.fl.length-8}</td></tr>`:''}</tbody></table></div>
  <div class="g2"><div class="pn"><h2 class="c2">02 · ${t.rP2}</h2>
