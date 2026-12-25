@@ -386,7 +386,7 @@ addEventListener('beforeprint',()=>{if(!document.body.classList.contains('pv'))r
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('pv')){document.body.classList.remove('pv');$('preview').focus()}});
 function load(){texts();$('cur').value=S.cur;$('thr').value=S.thr;$('ph').value=S.ph;$('uh').value=S.uh;$('hr').value=S.hr??'';['a1','a2','a3'].forEach(draw);calc()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function parse(k,txt){const n=COLS[k].y.length;let rows=txt.split(/\r?\n/).map(l=>l.split(l.includes('\t')?'\t':l.includes(';')?';':/\s{2,}/.test(l)?/\s{2,}/:',').map(c=>c.trim())).filter(c=>c[0]);
+function parse(k,txt){const n=COLS[k].y.length;let rows=txt.split(/\r?\n/).map(l=>l.split(l.includes('\t')?'\t':l.includes(';')?';':/\s{2,}/.test(l)?/\s{2,}/:',').map(c=>c.trim())).filter(c=>c.some(v=>v));
  rows=rows.filter(c=>c.slice(1).some(v=>num(v)!=null));
  return rows.map(c=>{const r=c.slice(0,n);while(r.length<n)r.push('');return r.map((v,j)=>COLS[k].y[j]==='number'?(num(v)??''):v)})}
 document.addEventListener('input',e=>{const x=e.target;if(x.dataset.t){S[x.dataset.t][+x.dataset.i][+x.dataset.k]=x.value}else if(['cur','thr','ph','uh','hr'].includes(x.id)){S[x.id]=x.value}else return;calc();save()});
