@@ -1,6 +1,7 @@
 # iPhone checks for the budget-2027 tool.
 # 1) Safari's engine (WebKit) with iPhone screen sizes: 13 automatic checks, Arabic and English.
 # 2) The real iOS Simulator (Mobile Safari): screenshots, light and dark.
+# Both test the live page on GitHub Pages.
 # Results: the "iphone-results" file at the bottom of each run page.
 name: iPhone test
 
@@ -20,7 +21,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 40
     env:
-      URL: http://localhost:8000/budget-2027/
+      URL: https://mohamedalsaiiad.github.io/tools/budget-2027/?v=${{ github.sha }}
     steps:
       - uses: actions/checkout@v4
 
@@ -33,11 +34,13 @@ jobs:
           pip install playwright
           python -m playwright install webkit
 
-      - name: Serve the tool locally
+      - name: Wait for the live page
         run: |
-          nohup python -m http.server 8000 > /dev/null 2>&1 &
-          sleep 2
-          curl -fsS "$URL" > /dev/null
+          for i in $(seq 1 30); do
+            curl -fsS --max-time 10 "$URL" > /dev/null && exit 0
+            sleep 10
+          done
+          exit 1
 
       - name: Safari engine checks (iPhone sizes)
         id: webkit
@@ -201,17 +204,19 @@ jobs:
               print(u, n.replace(" ", "-").replace("(", "").replace(")", ""))
           PY
           cat /tmp/devs
-          while read udid name; do
-            xcrun simctl boot "$udid" || true
-            xcrun simctl bootstatus "$udid" -b
+          while read -u 3 udid name; do
+            xcrun simctl boot "$udid" < /dev/null || true
+            xcrun simctl bootstatus "$udid" -b < /dev/null
+            xcrun simctl launch "$udid" com.apple.mobilesafari < /dev/null || true
+            sleep 20
             for mode in light dark; do
-              xcrun simctl ui "$udid" appearance "$mode"
-              xcrun simctl openurl "$udid" "$URL"
-              sleep 15
-              xcrun simctl io "$udid" screenshot "out/sim/$name-$mode.png"
+              xcrun simctl ui "$udid" appearance "$mode" < /dev/null || true
+              xcrun simctl openurl "$udid" "$URL" < /dev/null || echo "openurl failed on $name"
+              sleep 20
+              xcrun simctl io "$udid" screenshot "out/sim/$name-$mode.png" < /dev/null || true
             done
-            xcrun simctl shutdown "$udid" || true
-          done < /tmp/devs
+            xcrun simctl shutdown "$udid" < /dev/null || true
+          done 3< /tmp/devs
 
       - name: Upload results
         if: always()
