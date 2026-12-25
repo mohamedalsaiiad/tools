@@ -2,6 +2,15 @@
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2027 maintenance budget review</title>
 <meta name="claude:search" content="A bilingual English and Arabic calculator for a year-end maintenance review. You enter or paste repeat faults per asset with their cost, planned and unplanned labor hours by site, and old versus current repair quotes, and it shows three findings to copy into budget notes. Dark navy header with green accents and white cards, like a worksheet or budget prep tool.">
+<meta name="description" content="Free calculator in English and Arabic: repeat faults by asset, share of unplanned maintenance hours, and what deferred repairs cost now. Ready-to-copy notes for your 2027 budget meeting.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your 2027 budget is already written in your 2026 work orders">
+<meta property="og:description" content="Free calculator in English and Arabic: repeat faults, unplanned hours and the cost of deferred repairs, with notes ready for your budget meeting.">
+<meta property="og:url" content="https://mohamedalsaiiad.github.io/tools/budget-2027/">
+<meta property="og:image" content="https://mohamedalsaiiad.github.io/tools/budget-2027/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Mohamed Alsaiiad">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Inter+Tight:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#EEF4F2,#0B1C24);--card:light-dark(#fff,#12303B);--ink:light-dark(#0F2E3C,#E8F1EF);--mute:light-dark(#46596A,#A9BDC4);--line:light-dark(#DDE5E9,#24495A);--teal:#62C0B4;--mint:#7FE0C0;--redbg:light-dark(#F6E4E1,#3A1F20);--grbg:light-dark(#E2F3EC,#173F35);--nvbg:light-dark(#E6EEF2,#1A3A47);--tag:light-dark(#146B54,#7FE0C0)}
@@ -151,13 +160,30 @@ main{padding:24px 0 10px;display:grid;gap:18px}
 </style>
 <section class="sum"><div class="wrap">
 <h2 data-i="sumH"></h2>
+<div class="pdate" id="pdate"></div>
 <div class="cards"><div><b data-i="k1"></b><span id="c1"></span></div><div><b data-i="k2"></b><span id="c2"></span></div><div><b data-i="k3"></b><span id="c3"></span></div></div>
 <pre id="brief"></pre>
-<button id="copy" type="button" data-i="copy"></button> <span id="cmsg" role="status"></span>
+<button id="copy" type="button" data-i="copy"></button> <button id="print" type="button" data-i="print"></button> <span id="cmsg" role="status"></span>
 <details><summary data-i="privH"></summary><ul id="privL"></ul></details>
 <div class="note"><span data-i="sig"></span> <a href="https://www.linkedin.com/in/mohamed-alsaiiad/" target="_blank" rel="noopener" data-i="follow"></a></div>
 </div></section>
 
+<style>
+.pdate{display:none}
+@media print{
+ @page{size:A4;margin:16mm}
+ body{background:#fff!important;color:#000}
+ header,main,.sum button,#cmsg,.sum details{display:none!important}
+ .sum{background:#fff!important;color:#0F2E3C;padding:0;margin:0}
+ .sum h2{color:#0F2E3C;font-size:24px}
+ .pdate{display:block;color:#46596A;font-size:13px;margin-top:6px}
+ .cards div{background:#F1F5F4!important;border:1px solid #CFDAD7;color:#0F2E3C}
+ .cards b{color:#146B54}
+ .sum pre{background:#fff!important;color:#000;border:1px solid #CFDAD7}
+ .sum .note{color:#46596A}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -175,7 +201,7 @@ paste1:'Copy columns from Excel or Google Sheets and paste here, one asset per l
 paste2:'One per line: site or asset, unplanned hours.',paste3:'One per line: repair, quote month (YYYY-MM), old quote, today\'s estimate, extra damage (optional).',
 pasted:n=>`${n} row${n===1?'':'s'} added.`,pasteNone:'No rows found. Check the columns.',
 n3:'If you know part of the gap is extra damage, put it in the last column. The rest is treated as price change.',
-sumH:'Which answer goes into your 2027 budget meeting?',copy:'Copy notes',copied:'Copied',copyFail:'Select the text above and copy it',
+sumH:'Which answer goes into your 2027 budget meeting?',print:'Print / Save as PDF',pdate:'Prepared on',copy:'Copy notes',copied:'Copied',copyFail:'Select the text above and copy it',
 privH:'How your data is handled',priv:['The numbers you type stay in this page and in this browser\'s local storage. The page has no code that sends them anywhere, and the browser blocks it from sending data to other sites.','The page owner cannot see what you type.','On a shared computer, press Clear my data when you finish.','For extra care, use asset codes and round numbers instead of client names or exact contract values.'],
 cleared:'Your data was cleared. Sample numbers are shown.',
 sig:'Mohamed Alsaiiad · Operations & Maintenance. Each finding is one input to the discussion. Which one leads depends on your site, your risks and your budget rules.',follow:'More on LinkedIn',
@@ -203,7 +229,7 @@ paste1:'انسخ الأعمدة من Excel أو Google Sheets والصقها ه�
 paste2:'سطر لكل موقع أو أصل: الاسم، الساعات غير المخططة.',paste3:'سطر لكل إصلاح: الإصلاح، شهر العرض (YYYY-MM)، العرض القديم، تقدير اليوم، الضرر الإضافي (اختياري).',
 pasted:n=>`تمت إضافة ${n} من الصفوف.`,pasteNone:'لم يتم العثور على صفوف. راجع الأعمدة.',
 n3:'إذا كنت تعرف أن جزءًا من الفرق ضرر إضافي فاكتبه في العمود الأخير، والباقي يُحسب كتغير في الأسعار.',
-sumH:'أي إجابة ستدخل بها اجتماع ميزانية 2027؟',copy:'نسخ الملاحظات',copied:'تم النسخ',copyFail:'حدّد النص أعلاه وانسخه',
+sumH:'أي إجابة ستدخل بها اجتماع ميزانية 2027؟',print:'طباعة / حفظ PDF',pdate:'تاريخ الإعداد',copy:'نسخ الملاحظات',copied:'تم النسخ',copyFail:'حدّد النص أعلاه وانسخه',
 privH:'كيف يتم التعامل مع بياناتك',priv:['الأرقام التي تكتبها تبقى في هذه الصفحة وفي التخزين المحلي لهذا المتصفح. لا يوجد في الصفحة أي كود يرسلها، والمتصفح يمنعها من إرسال بيانات إلى مواقع أخرى.','صاحب الصفحة لا يستطيع رؤية ما تكتبه.','على جهاز مشترك، اضغط «مسح بياناتي» عند الانتهاء.','لمزيد من الحذر، استخدم رموز الأصول وأرقامًا تقريبية بدل أسماء العملاء أو قيم العقود الدقيقة.'],
 cleared:'تم مسح بياناتك، والأرقام المعروضة الآن تجريبية.',
 sig:'Mohamed Alsaiiad · Operations & Maintenance. كل نتيجة مدخل واحد للنقاش، وترتيب الأولوية يعتمد على موقعك والمخاطر وقواعد الميزانية لديك.',follow:'المزيد على LinkedIn',
@@ -289,6 +315,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id==='reset'){const lg=S.lang;S=cl(SAMPLE);S.lang=lg;useSamp(lg);load();save()}
  else if(b.id==='clear'){const lg=S.lang;try{localStorage.removeItem(KEY)}catch(err){}S=cl(SAMPLE);S.lang=lg;useSamp(lg);load();$('cmsg').textContent='';$('o1').textContent=t.cleared+' '+$('o1').textContent}
  else if(b.id==='lang'){const was=isSamp(S.lang);S.lang=S.lang==='ar'?'en':'ar';if(was)useSamp(S.lang);load();save()}
+ else if(b.id==='print'){const d=new Date();$('pdate').textContent=t.pdate+': '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');try{window.print()}catch(err){}}
  else if(b.id==='copy'){const ok=()=>$('cmsg').textContent=t.copied,no=()=>{$('cmsg').textContent=t.copyFail;const r=document.createRange();r.selectNodeContents($('brief'));const s=getSelection();s.removeAllRanges();s.addRange(r)};try{navigator.clipboard.writeText($('brief').textContent.replace(/[\u2068\u2069]/g,'')).then(ok,no)}catch(err){no()}}});
 let had=false;try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.a1){had=true;S=Object.assign(cl(SAMPLE),v);if(!Array.isArray(S.a2))S.a2=[];S.a1=S.a1.map(r=>r.length<3?[...r,'']:r);S.a3=S.a3.map(r=>r.length<5?[...r,'']:r)}}catch(e){}
 if(!had&&/^ar/i.test(navigator.language||'')){S.lang='ar';useSamp('ar')}
