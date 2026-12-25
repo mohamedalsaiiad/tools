@@ -1,0 +1,226 @@
+# iPhone checks for the budget-2027 tool.
+# 1) Safari's engine (WebKit) with iPhone screen sizes: 13 automatic checks, Arabic and English.
+# 2) The real iOS Simulator (Mobile Safari): screenshots, light and dark.
+# Results: the "iphone-results" file at the bottom of each run page.
+name: iPhone test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "budget-2027/**"
+      - ".github/workflows/iphone-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 40
+    env:
+      URL: http://localhost:8000/budget-2027/
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright WebKit
+        run: |
+          pip install playwright
+          python -m playwright install webkit
+
+      - name: Serve the tool locally
+        run: |
+          nohup python -m http.server 8000 > /dev/null 2>&1 &
+          sleep 2
+          curl -fsS "$URL" > /dev/null
+
+      - name: Safari engine checks (iPhone sizes)
+        id: webkit
+        continue-on-error: true
+        run: |
+          mkdir -p out
+          cat > /tmp/check.py <<'PY'
+          import json, os, sys
+          from playwright.sync_api import sync_playwright
+
+          URL = os.environ.get("URL", "http://localhost:8000/budget-2027/")
+          ENGINE = os.environ.get("ENGINE", "webkit")
+          OUT = os.environ.get("OUT", "out")
+          os.makedirs(OUT, exist_ok=True)
+          DEVICES = ["iPhone 15", "iPhone SE", "iPhone 15 Pro Max"]
+          results = []
+
+          def rec(dev, lang, item, name, ok, info=""):
+              results.append({"device": dev, "lang": lang, "item": item, "check": name, "pass": bool(ok), "info": str(info)[:300]})
+
+          def run(p, dev, lang):
+              b = getattr(p, ENGINE).launch()
+              d = dict(p.devices[dev])
+              if ENGINE != "webkit":
+                  d.pop("default_browser_type", None)
+              ctx = b.new_context(**d)
+              pg = ctx.new_page()
+              errs = []
+              pg.on("pageerror", lambda e: errs.append(str(e)))
+              pg.goto(URL); pg.wait_for_timeout(600)
+              tag = f"{dev.replace(' ', '-')}-{lang}"
+              q = pg.evaluate
+
+              # 1 guide
+              g1 = q("!document.getElementById('guide').hidden")
+              pg.screenshot(path=f"{OUT}/{tag}-01-open.jpg", type="jpeg", quality=80)
+              pg.click("#gdOk"); pg.wait_for_timeout(200)
+              rec(dev, lang, 1, "guide shows, then closes with the button", g1 and q("document.getElementById('guide').hidden"))
+
+              # 3 language
+              if lang == "ar":
+                  if q("document.documentElement.dir") != "rtl":
+                      pg.click("#lang"); pg.wait_for_timeout(300)
+                  rec(dev, lang, 3, "Arabic flips page to right-to-left", q("document.documentElement.dir") == "rtl")
+              else:
+                  if q("document.documentElement.dir") == "rtl":
+                      pg.click("#lang"); pg.wait_for_timeout(300)
+                  rec(dev, lang, 3, "English is left-to-right", q("document.documentElement.dir") != "rtl")
+
+              # sample data in
+              pg.click("#clear"); pg.wait_for_timeout(300)
+
+              # 2 no sideways scroll
+              sw = q("[document.documentElement.scrollWidth, window.innerWidth]")
+              rec(dev, lang, 2, "no sideways scrolling", sw[0] <= sw[1], sw)
+
+              # 4 + 5 no auto zoom (iOS zooms fields under 16px)
+              small = q("[...document.querySelectorAll('input,textarea,select')].filter(e=>e.offsetParent!==null||e.tagName==='TEXTAREA').map(e=>[e.id||e.name||e.tagName,parseFloat(getComputedStyle(e).fontSize)]).filter(x=>x[1]<16)")
+              rec(dev, lang, 4, "every field is 16px or more (no zoom)", not small, small[:5])
+              num = q("[...document.querySelectorAll('#a1 input[data-k=\"1\"],#a1 input[data-k=\"2\"],#ph,#uh,#hr')].filter(e=>!(e.type==='number'||['numeric','decimal'].includes(e.inputMode))).map(e=>e.id||e.dataset.k)")
+              rec(dev, lang, 4, "number fields open the number keyboard", not num, num[:5])
+
+              # 8 jump button
+              pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(300)
+              j = q("(()=>{const e=document.getElementById('jump');const r=e.getBoundingClientRect();return [getComputedStyle(e).display,Math.round(r.bottom),innerHeight]})()")
+              vis = j[0] != "none" and j[1] <= j[2]
+              if vis:
+                  pg.click("#jump"); pg.wait_for_timeout(900)
+                  top = q("Math.round(document.getElementById('sum').getBoundingClientRect().top)")
+                  rec(dev, lang, 8, "jump button fully on screen and goes to the findings", abs(top) < 200, [j, top])
+              else:
+                  rec(dev, lang, 8, "jump button fully on screen and goes to the findings", False, j)
+              pg.evaluate("window.scrollTo(0,0)")
+
+              # 9 more fields
+              m = pg.locator('button.morex[data-more="a1"]')
+              if m.is_visible():
+                  m.click(); pg.wait_for_timeout(200); e1 = m.get_attribute("aria-expanded")
+                  pg.screenshot(path=f"{OUT}/{tag}-09-more.jpg", type="jpeg", quality=80, full_page=False)
+                  m.click(); pg.wait_for_timeout(200); e2 = m.get_attribute("aria-expanded")
+                  rec(dev, lang, 9, "extra fields open and close", e1 == "true" and e2 == "false", [e1, e2])
+              else:
+                  rec(dev, lang, 9, "extra fields button (not shown at this width)", True, "hidden: all fields already visible")
+
+              # 7 negative value
+              sel = '#a1 input[data-i="0"][data-k="1"]'
+              old = pg.input_value(sel)
+              pg.fill(sel, "-5"); pg.dispatch_event(sel, "input"); pg.wait_for_timeout(300)
+              inv = pg.get_attribute(sel, "aria-invalid"); w1 = q("document.getElementById('w1').innerText")
+              pg.locator(sel).scroll_into_view_if_needed()
+              pg.screenshot(path=f"{OUT}/{tag}-07-negative.jpg", type="jpeg", quality=80)
+              rec(dev, lang, 7, "-5 is marked red and named in a message", inv == "true" and len(w1.strip()) > 0, [inv, w1[:120]])
+              pg.fill(sel, old); pg.dispatch_event(sel, "input")
+
+              # 10 explain
+              pg.click("#explain"); pg.wait_for_timeout(300)
+              xp = q("(()=>{const e=document.getElementById('xp');return [!e.hidden&&e.offsetHeight>0,e.innerText.length]})()")
+              pg.locator("#xp").scroll_into_view_if_needed()
+              pg.screenshot(path=f"{OUT}/{tag}-10-explain.jpg", type="jpeg", quality=80)
+              rec(dev, lang, 10, "explain my result shows the text", xp[0] and xp[1] > 80, xp)
+              pg.click("#explain")
+
+              # 12 report preview
+              pg.click("#preview"); pg.wait_for_timeout(500)
+              r1 = q("(()=>{const e=document.getElementById('report');return [getComputedStyle(e).display!=='none'&&e.offsetHeight>0,parseFloat(getComputedStyle(document.querySelector('#report .rp-page')||e).fontSize)]})()")
+              pg.screenshot(path=f"{OUT}/{tag}-12-report.jpg", type="jpeg", quality=80)
+              pg.click("#rpClose"); pg.wait_for_timeout(300)
+              r2 = q("getComputedStyle(document.getElementById('report')).display==='none'||document.getElementById('report').offsetHeight===0")
+              rec(dev, lang, 12, "report opens readable (13px+) and closes", r1[0] and r1[1] >= 13 and r2, [r1, r2])
+
+              # 14 saved after reopening
+              pg.fill("#ph", "123"); pg.dispatch_event("#ph", "input"); pg.wait_for_timeout(300)
+              pg.reload(); pg.wait_for_timeout(600)
+              rec(dev, lang, 14, "numbers kept after reopening", pg.input_value("#ph") == "123", pg.input_value("#ph"))
+
+              # 15 clear brings back sample
+              pg.click("#reset"); pg.wait_for_timeout(200); pg.click("#clear"); pg.wait_for_timeout(300)
+              s = q("document.querySelectorAll('#a1 input[data-k=\"0\"]').length && document.querySelector('#a1 input[data-k=\"0\"]').value")
+              rec(dev, lang, 15, "clear brings back the sample figures", bool(s), s)
+
+              rec(dev, lang, 0, "no script errors", not errs, errs[:3])
+              pg.screenshot(path=f"{OUT}/{tag}-99-full.jpg", type="jpeg", quality=70, full_page=True)
+              ctx.close(); b.close()
+
+          with sync_playwright() as p:
+              for dev in DEVICES:
+                  for lang in ["ar", "en"]:
+                      try:
+                          run(p, dev, lang)
+                      except Exception as e:
+                          rec(dev, lang, -1, "test run crashed", False, e)
+
+          json.dump(results, open(f"{OUT}/results.json", "w"), ensure_ascii=False, indent=1)
+          fails = [r for r in results if not r["pass"]]
+          lines = [f"# iPhone checks ({ENGINE})", f"{len(results) - len(fails)} of {len(results)} passed", ""]
+          lines += [f"- FAIL item {r['item']} · {r['device']} · {r['lang']} · {r['check']} · {r['info']}" for r in fails]
+          open(f"{OUT}/summary.md", "w").write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          if os.environ.get("GITHUB_STEP_SUMMARY"):
+              open(os.environ["GITHUB_STEP_SUMMARY"], "a").write("\n".join(lines) + "\n")
+          sys.exit(1 if fails else 0)
+          PY
+          ENGINE=webkit OUT=out python /tmp/check.py
+
+      - name: Real iOS Simulator screenshots
+        if: always()
+        continue-on-error: true
+        run: |
+          set -u
+          mkdir -p out/sim
+          python3 - > /tmp/devs <<'PY'
+          import json, subprocess
+          j = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))
+          all_ = [(rt, d["name"], d["udid"]) for rt, ds in j["devices"].items() if "iOS" in rt for d in ds]
+          pick = []
+          for want in ["iPhone 16", "iPhone SE (3rd generation)"]:
+              m = sorted(x for x in all_ if x[1] == want)
+              if m: pick.append(m[-1])
+          if not pick: pick = [x for x in all_ if x[1].startswith("iPhone")][-1:]
+          for rt, n, u in pick:
+              print(u, n.replace(" ", "-").replace("(", "").replace(")", ""))
+          PY
+          cat /tmp/devs
+          while read udid name; do
+            xcrun simctl boot "$udid" || true
+            xcrun simctl bootstatus "$udid" -b
+            for mode in light dark; do
+              xcrun simctl ui "$udid" appearance "$mode"
+              xcrun simctl openurl "$udid" "$URL"
+              sleep 15
+              xcrun simctl io "$udid" screenshot "out/sim/$name-$mode.png"
+            done
+            xcrun simctl shutdown "$udid" || true
+          done < /tmp/devs
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iphone-results
+          path: out/
+          retention-days: 14
+
+      - name: Fail the run if a check failed
+        if: steps.webkit.outcome == 'failure'
+        run: exit 1
