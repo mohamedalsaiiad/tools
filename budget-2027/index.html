@@ -158,6 +158,7 @@ main{padding:24px 0 10px;display:grid;gap:18px}
 .sum ul{margin:6px 0 0;padding-inline-start:20px}
 @media(max-width:640px){.cards{grid-template-columns:1fr}}
 </style>
+<div id="report" aria-hidden="true"></div>
 <section class="sum"><div class="wrap">
 <h2 data-i="sumH"></h2>
 <div class="pdate" id="pdate"></div>
@@ -169,19 +170,41 @@ main{padding:24px 0 10px;display:grid;gap:18px}
 </div></section>
 
 <style>
-.pdate{display:none}
+#report{display:none}
 @media print{
- @page{size:A4;margin:16mm}
- body{background:#fff!important;color:#000}
- header,main,.sum button,#cmsg,.sum details{display:none!important}
- .sum{background:#fff!important;color:#0F2E3C;padding:0;margin:0}
- .sum h2{color:#0F2E3C;font-size:24px}
- .pdate{display:block;color:#46596A;font-size:13px;margin-top:6px}
- .cards div{background:#F1F5F4!important;border:1px solid #CFDAD7;color:#0F2E3C}
- .cards b{color:#146B54}
- .sum pre{background:#fff!important;color:#000;border:1px solid #CFDAD7}
- .sum .note{color:#46596A}
- *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{size:A4;margin:11mm}
+ html,body{background:#fff!important;color:#0F2E3C!important}
+ body>*:not(#report){display:none!important}
+ #report{display:block;font-size:12px;line-height:1.5}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important}
+ #report .rh{display:flex;justify-content:space-between;align-items:flex-end;background:#0F2E3C;color:#fff;border-top:4px solid #3FBF93;border-radius:8px;padding:12px 16px}
+ #report .rk{color:#62C0B4;font-weight:700;font-size:10px;letter-spacing:.06em}
+ #report h1{font-size:24px;margin:2px 0 0;color:#fff}
+ #report .rm{text-align:end;font-size:10px;color:#CBDCE5}
+ #report .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:9px 0}
+ #report .kp div{border-radius:8px;padding:9px 12px;color:#fff}
+ #report .k1{background:#1E4656}#report .k2{background:#146B54}#report .k3{background:#7A2E2E}
+ #report .kp b{display:block;font-size:9.5px;opacity:.9;font-weight:700}
+ #report .kp span{display:block;font-size:30px;font-weight:800;line-height:1.15;direction:ltr;text-align:start}
+ #report .kp small{font-size:9.5px;opacity:.85}
+ #report .pn{border:1px solid #D5DFDC;border-radius:8px;padding:11px 14px;margin-bottom:11px;break-inside:avoid}
+ #report .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #report .g2 .pn{margin-bottom:8px}
+ #report h2{font-size:14px;margin:0 0 8px}
+ #report .c1{color:#1E4656}#report .c2{color:#146B54}#report .c3{color:#7A2E2E}
+ #report table{width:100%;border-collapse:collapse}
+ #report th{font-size:9px;color:#46596A;text-align:start;border-bottom:1px solid #D5DFDC;padding:2px 4px}
+ #report td{padding:5px 4px;border-bottom:1px solid #EEF2F1}
+ #report .n{text-align:end;white-space:nowrap}
+ #report .bar{width:30%}#report .bar i,#report .st i{display:block;height:7px;border-radius:4px}
+ #report .st{display:flex;height:12px;border-radius:6px;overflow:hidden}#report .st i{height:12px;border-radius:0}
+ #report .lg{display:flex;gap:12px;font-size:9.5px;margin:4px 0 6px}#report .lg em{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:4px}
+ #report .sm{font-size:9.5px;color:#46596A;font-weight:700;margin:2px 0}
+ #report .mute{color:#8A9AA5}
+ #report .nt ol{margin:0;padding-inline-start:16px}#report .nt li{margin-bottom:3px}
+ #report .dl{margin-top:8px;color:#46596A}
+ #report .sg{display:flex;justify-content:space-between;margin:12px 2px 8px;color:#0F2E3C}
+ #report .rf{font-size:8.5px;color:#6B7C88;border-top:1px solid #D5DFDC;padding-top:5px}
 }
 </style>
 <script>
@@ -201,7 +224,7 @@ paste1:'Copy columns from Excel or Google Sheets and paste here, one asset per l
 paste2:'One per line: site or asset, unplanned hours.',paste3:'One per line: repair, quote month (YYYY-MM), old quote, today\'s estimate, extra damage (optional).',
 pasted:n=>`${n} row${n===1?'':'s'} added.`,pasteNone:'No rows found. Check the columns.',
 n3:'If you know part of the gap is extra damage, put it in the last column. The rest is treated as price change.',
-sumH:'Which answer goes into your 2027 budget meeting?',print:'Print / Save as PDF',pdate:'Prepared on',copy:'Copy notes',copied:'Copied',copyFail:'Select the text above and copy it',
+sumH:'Which answer goes into your 2027 budget meeting?',rTitle:'2027 Maintenance Budget Review',rSub:'Three findings from 2026 maintenance records',rDate:'Prepared on',rCur:'Currency',rK1:'Assets with repeat faults',rK2:'Unplanned share of hours',rK3:'Added by waiting',rP1:'Repeat faults',rP2:'Unplanned work',rP3:'Deferred repairs',rAsset:'Asset',rTimes:'Times',rCost:'2026 cost',rSite:'Top sites and assets (unplanned hours)',rPl:'Planned',rUn:'Unplanned',rRep:'Repair',rOld:'Old quote',rNew:"Today's estimate",rChg:'Change',rPrice:'Price change',rDmg:'Extra damage',rNone:'Nothing to show',rNotes:'Notes and decisions',rDec:'Decision for the meeting',rPrep:'Prepared by',rAppr:'Approved by',rFoot:'Made with the free 2027 budget review tool by Mohamed Alsaiiad · mohamedalsaiiad.github.io/tools/budget-2027',rIll:'Figures as entered by the user.',print:'Print / Save as PDF',pdate:'Prepared on',copy:'Copy notes',copied:'Copied',copyFail:'Select the text above and copy it',
 privH:'How your data is handled',priv:['The numbers you type stay in this page and in this browser\'s local storage. The page has no code that sends them anywhere, and the browser blocks it from sending data to other sites.','The page owner cannot see what you type.','On a shared computer, press Clear my data when you finish.','For extra care, use asset codes and round numbers instead of client names or exact contract values.'],
 cleared:'Your data was cleared. Sample numbers are shown.',
 sig:'Mohamed Alsaiiad · Operations & Maintenance. Each finding is one input to the discussion. Which one leads depends on your site, your risks and your budget rules.',follow:'More on LinkedIn',
@@ -229,7 +252,7 @@ paste1:'انسخ الأعمدة من Excel أو Google Sheets والصقها ه�
 paste2:'سطر لكل موقع أو أصل: الاسم، الساعات غير المخططة.',paste3:'سطر لكل إصلاح: الإصلاح، شهر العرض (YYYY-MM)، العرض القديم، تقدير اليوم، الضرر الإضافي (اختياري).',
 pasted:n=>`تمت إضافة ${n} من الصفوف.`,pasteNone:'لم يتم العثور على صفوف. راجع الأعمدة.',
 n3:'إذا كنت تعرف أن جزءًا من الفرق ضرر إضافي فاكتبه في العمود الأخير، والباقي يُحسب كتغير في الأسعار.',
-sumH:'أي إجابة ستدخل بها اجتماع ميزانية 2027؟',print:'طباعة / حفظ PDF',pdate:'تاريخ الإعداد',copy:'نسخ الملاحظات',copied:'تم النسخ',copyFail:'حدّد النص أعلاه وانسخه',
+sumH:'أي إجابة ستدخل بها اجتماع ميزانية 2027؟',rTitle:'مراجعة ميزانية الصيانة 2027',rSub:'ثلاث نتائج من سجلات صيانة 2026',rDate:'تاريخ الإعداد',rCur:'العملة',rK1:'أصول بأعطال متكررة',rK2:'نسبة الساعات غير المخططة',rK3:'زيادة سببها الانتظار',rP1:'الأعطال المتكررة',rP2:'العمل غير المخطط',rP3:'الإصلاحات المؤجلة',rAsset:'الأصل',rTimes:'المرات',rCost:'تكلفة 2026',rSite:'أكبر المواقع والأصول (ساعات غير مخططة)',rPl:'مخطط',rUn:'غير مخطط',rRep:'الإصلاح',rOld:'العرض القديم',rNew:'تقدير اليوم',rChg:'التغير',rPrice:'تغير الأسعار',rDmg:'ضرر إضافي',rNone:'لا توجد بيانات',rNotes:'ملاحظات وقرارات',rDec:'القرار المطلوب في الاجتماع',rPrep:'إعداد',rAppr:'اعتماد',rFoot:'تم الإعداد بأداة مراجعة ميزانية 2027 المجانية من Mohamed Alsaiiad · mohamedalsaiiad.github.io/tools/budget-2027',rIll:'الأرقام كما أدخلها المستخدم.',print:'طباعة / حفظ PDF',pdate:'تاريخ الإعداد',copy:'نسخ الملاحظات',copied:'تم النسخ',copyFail:'حدّد النص أعلاه وانسخه',
 privH:'كيف يتم التعامل مع بياناتك',priv:['الأرقام التي تكتبها تبقى في هذه الصفحة وفي التخزين المحلي لهذا المتصفح. لا يوجد في الصفحة أي كود يرسلها، والمتصفح يمنعها من إرسال بيانات إلى مواقع أخرى.','صاحب الصفحة لا يستطيع رؤية ما تكتبه.','على جهاز مشترك، اضغط «مسح بياناتي» عند الانتهاء.','لمزيد من الحذر، استخدم رموز الأصول وأرقامًا تقريبية بدل أسماء العملاء أو قيم العقود الدقيقة.'],
 cleared:'تم مسح بياناتك، والأرقام المعروضة الآن تجريبية.',
 sig:'Mohamed Alsaiiad · Operations & Maintenance. كل نتيجة مدخل واحد للنقاش، وترتيب الأولوية يعتمد على موقعك والمخاطر وقواعد الميزانية لديك.',follow:'المزيد على LinkedIn',
@@ -290,11 +313,39 @@ function calc(){const t=L();
  const t3=t.o3(rs.length,money(Math.abs(sum)),sum>=0,top&&top.d>0?t.top(top.n,money(top.d),top.p.toFixed(0),top.m):t.noTop)+(dmg>0&&incSum>0?t.o3s(money(incSum-dmg),money(dmg)):'');
  $('o3').textContent=t3;
  $('c1').textContent=t.c1s(fl.length,thr);$('c2').textContent=tot?t.c2s(sh):'–';$('c3').textContent=rs.length?t.c3s(sign(sum)+money(Math.abs(sum))):'–';
+ window.__R={fl,thr,fcost,by,p,u,tot,sh,bd,btop,bsum,rs,sum,incSum,dmg,top,t1,t2,t3};
  fit();
  $('brief').textContent=`${t.brief}\n\n1. ${t.b[0]}: ${t1}\n2. ${t.b[1]}: ${t2}\n3. ${t.b[2]}: ${t3}`;
 }
 function fit(){document.querySelectorAll('.big').forEach(e=>{let z=34;e.style.fontSize=z+'px';while(e.scrollWidth>e.clientWidth+1&&z>16){z-=2;e.style.fontSize=z+'px'}})}
 addEventListener('resize',()=>fit());document.fonts?.ready.then(()=>fit());
+
+function report(){const t=L(),R=window.__R;if(!R)return;const E=x=>esc(String(x).replace(/[\u2068\u2069]/g,''));
+ const d=new Date(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const mx1=Math.max(1,...R.fl.map(r=>R.by?(r.k||0):r.c));
+ const rows1=R.fl.slice(0,8).map(r=>{const v=R.by?(r.k||0):r.c;return `<tr><td>${E(r.n)}</td><td class="n">${r.c}×</td><td class="n">${r.k?E(money(r.k)):'–'}</td><td class="bar"><i style="width:${(v/mx1*100).toFixed(0)}%;background:#1E4656"></i></td></tr>`}).join('')||`<tr><td colspan="4" class="mute">${t.rNone}</td></tr>`;
+ const pp=R.tot?R.p/R.tot*100:0,up=R.tot?R.u/R.tot*100:0;
+ const bds=R.bd.slice().sort((a,b)=>b.h-a.h).slice(0,5),mx2=Math.max(1,...bds.map(r=>r.h));
+ const rows2=bds.map(r=>`<tr><td>${E(r.n)}</td><td class="n">${fmt(r.h)}</td><td class="bar"><i style="width:${(r.h/mx2*100).toFixed(0)}%;background:#1E8A69"></i></td></tr>`).join('')||`<tr><td colspan="3" class="mute">${t.rNone}</td></tr>`;
+ const rows3=R.rs.slice().sort((a,b)=>b.d-a.d).slice(0,6).map(r=>`<tr><td>${E(r.n)}</td><td class="n">${r.d>0?'+':r.d<0?'−':''}${E(money(Math.abs(r.d)))}</td><td class="n">${r.d?(r.p>0?'+':'')+r.p.toFixed(0)+'%':'0%'}</td></tr>`).join('')||`<tr><td colspan="3" class="mute">${t.rNone}</td></tr>`;
+ const more=R.fl.length-5,l1=R.fl.slice(0,5).map(r=>t.item(r.n,r.c,r.k?money(r.k):'')).join(S.lang==='ar'?'، ':', ')+(more>0?(S.lang==='ar'?` و${more} أخرى`:` and ${more} more`):''),n1=t.o1(R.fl.length,R.thr,l1,R.by)+(R.fl.length&&R.fcost>0?t.o1c(money(R.fcost)):'');
+ const pr=R.incSum>0?(R.incSum-R.dmg)/R.incSum*100:0;
+ $('report').innerHTML=`
+ <div class="rh"><div><div class="rk">${t.rSub}</div><h1>${t.rTitle}</h1></div><div class="rm">${t.rDate}: ${ds}<br>${t.rCur}: ${E(S.lang==='ar'?CUR[S.cur]:S.cur)}</div></div>
+ <div class="kp"><div class="k1"><b>${t.rK1}</b><span>${R.fl.length}</span><small>> ${R.thr}×${R.fcost>0?' · '+E(money(R.fcost)):''}</small></div>
+ <div class="k2"><b>${t.rK2}</b><span>${R.tot?R.sh+'%':'–'}</span><small>${fmt(R.u)} / ${fmt(R.tot)}</small></div>
+ <div class="k3"><b>${t.rK3}</b><span>${R.rs.length?(R.sum>0?'+':R.sum<0?'−':'')+fmt(Math.abs(R.sum)):'–'}</span><small>${E(S.lang==='ar'?CUR[S.cur]:S.cur)}</small></div></div>
+ <div class="pn"><h2 class="c1">01 · ${t.rP1}</h2><table><thead><tr><th>${t.rAsset}</th><th class="n">${t.rTimes}</th><th class="n">${t.rCost}</th><th></th></tr></thead><tbody>${rows1}${R.fl.length>8?`<tr><td colspan="4" class="mute">+${R.fl.length-8}</td></tr>`:''}</tbody></table></div>
+ <div class="g2"><div class="pn"><h2 class="c2">02 · ${t.rP2}</h2>
+  <div class="st"><i style="width:${pp.toFixed(1)}%;background:#9FD9C4"></i><i style="width:${up.toFixed(1)}%;background:#146B54"></i></div>
+  <div class="lg"><span><em style="background:#9FD9C4"></em>${t.rPl} ${pp.toFixed(1)}%</span><span><em style="background:#146B54"></em>${t.rUn} ${up.toFixed(1)}%</span></div>
+  <div class="sm">${t.rSite}</div><table><tbody>${rows2}</tbody></table></div>
+ <div class="pn"><h2 class="c3">03 · ${t.rP3}</h2><table><thead><tr><th>${t.rRep}</th><th class="n">${t.rChg}</th><th class="n">%</th></tr></thead><tbody>${rows3}</tbody></table>
+  ${R.dmg>0?`<div class="st" style="margin-top:8px"><i style="width:${pr.toFixed(1)}%;background:#C98D84"></i><i style="width:${(100-pr).toFixed(1)}%;background:#7A2E2E"></i></div><div class="lg"><span><em style="background:#C98D84"></em>${t.rPrice} ${E(money(R.incSum-R.dmg))}</span><span><em style="background:#7A2E2E"></em>${t.rDmg} ${E(money(R.dmg))}</span></div>`:''}</div></div>
+ <div class="pn nt"><h2>${t.rNotes}</h2><ol><li>${E(n1)}</li><li>${E(R.t2)}</li><li>${E(R.t3)}</li></ol><div class="dl">${t.rDec}: ______________________________________________</div></div>
+ <div class="sg"><div>${t.rPrep}: ______________________</div><div>${t.rAppr}: ______________________</div></div>
+ <div class="rf">${t.rFoot}<br>${t.rIll}</div>`}
+addEventListener('beforeprint',report);
 function load(){texts();$('cur').value=S.cur;$('thr').value=S.thr;$('ph').value=S.ph;$('uh').value=S.uh;['a1','a2','a3'].forEach(draw);calc()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function parse(k,txt){const n=COLS[k].y.length;let rows=txt.split(/\r?\n/).map(l=>l.split(l.includes('\t')?'\t':l.includes(';')?';':/\s{2,}/.test(l)?/\s{2,}/:',').map(c=>c.trim())).filter(c=>c[0]);
@@ -315,7 +366,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id==='reset'){const lg=S.lang;S=cl(SAMPLE);S.lang=lg;useSamp(lg);load();save()}
  else if(b.id==='clear'){const lg=S.lang;try{localStorage.removeItem(KEY)}catch(err){}S=cl(SAMPLE);S.lang=lg;useSamp(lg);load();$('cmsg').textContent='';$('o1').textContent=t.cleared+' '+$('o1').textContent}
  else if(b.id==='lang'){const was=isSamp(S.lang);S.lang=S.lang==='ar'?'en':'ar';if(was)useSamp(S.lang);load();save()}
- else if(b.id==='print'){const d=new Date();$('pdate').textContent=t.pdate+': '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');try{window.print()}catch(err){}}
+ else if(b.id==='print'){const d=new Date();report();try{window.print()}catch(err){}}
  else if(b.id==='copy'){const ok=()=>$('cmsg').textContent=t.copied,no=()=>{$('cmsg').textContent=t.copyFail;const r=document.createRange();r.selectNodeContents($('brief'));const s=getSelection();s.removeAllRanges();s.addRange(r)};try{navigator.clipboard.writeText($('brief').textContent.replace(/[\u2068\u2069]/g,'')).then(ok,no)}catch(err){no()}}});
 let had=false;try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.a1){had=true;S=Object.assign(cl(SAMPLE),v);if(!Array.isArray(S.a2))S.a2=[];S.a1=S.a1.map(r=>r.length<3?[...r,'']:r);S.a3=S.a3.map(r=>r.length<5?[...r,'']:r)}}catch(e){}
 if(!had&&/^ar/i.test(navigator.language||'')){S.lang='ar';useSamp('ar')}
