@@ -112,7 +112,7 @@ input[type=month]{padding-inline:8px}
 .out{margin-top:14px;border-radius:12px;padding:12px 14px;font-weight:600}
 .q .out{background:var(--nvbg)}.q.g .out{background:var(--grbg)}.q.r .out{background:var(--redbg)}
 .warn{color:light-dark(#8A4B00,#F2C27B);font-size:13px;margin-top:6px}
-@media(max-width:640px){.q{grid-template-columns:1fr}.side{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;column-gap:12px}.side .big{margin:0}.side small{grid-column:1/-1}.hdr.r1,.hdr.r2,.hdr.r3{display:none}#a1 .r1,#a3 .r3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;padding:10px}#a2 .r2{grid-template-columns:minmax(0,1fr) 44px;border:1px solid var(--line);border-radius:12px;padding:10px;align-items:end}#a2 .f0{grid-column:1/-1}.ml{display:block}#a1 .f0,#a3 .f0,#a3 .f1{grid-column:1/-1}#a1 .f4{grid-column:auto}#a1 .f5{grid-column:1/-1}#a3 .f4{grid-column:1/-1}#a3 .f5{grid-column:1/-1}.morex{display:inline-flex}#a1:not(.more) .f3,#a1:not(.more) .f4,#a1:not(.more) .f5,#a3:not(.more) .f5{display:none}#a1 .x,#a3 .x{grid-column:1/-1;width:100%}#a1 .x::after,#a3 .x::after{content:attr(data-lbl);margin-inline-start:6px;font-size:14px}}
+@media(max-width:640px){.q{grid-template-columns:1fr}.side{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;column-gap:12px}.side .big{margin:0}.side small{grid-column:1/-1}.hdr.r1,.hdr.r2,.hdr.r3{display:none}#a1 .r1,#a3 .r3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;padding:10px}#a2 .r2{grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:12px;padding:10px}#a2 .x{width:100%}#a2 .x::after{content:attr(data-lbl);margin-inline-start:6px;font-size:14px}.ml{display:block}#a1 .f0,#a3 .f0,#a3 .f1{grid-column:1/-1}#a1 .f4{grid-column:auto}#a1 .f5{grid-column:1/-1}#a3 .f4{grid-column:1/-1}#a3 .f5{grid-column:1/-1}.morex{display:inline-flex}#a1:not(.more) .f3,#a1:not(.more) .f4,#a1:not(.more) .f5,#a3:not(.more) .f5{display:none}#a1 .x,#a3 .x{grid-column:1/-1;width:100%}#a1 .x::after,#a3 .x::after{content:attr(data-lbl);margin-inline-start:6px;font-size:14px}}
 </style>
 <main class="wrap">
 <div class="gd" id="guide" role="region" aria-labelledby="gdH" hidden><h2 id="gdH" data-i="gdH"></h2><ol><li data-i="gd1"></li><li data-i="gd2"></li><li data-i="gd3"></li></ol><button type="button" id="gdOk" data-i="gdOk"></button></div>
@@ -362,7 +362,7 @@ o1:(n,t,l,by)=>n?`${n} asset${n>1?'s':''} had the same fault more than ${t===1?'
 o1c:a=>` Their repairs cost ${a} in 2026.`,
 o2:(u,tot,sh,neg,T)=>T?`${u} of ${tot} tracked hours (${sh}%) went to unplanned jobs.${neg?' Negative hours were counted as zero.':''}`:'Enter planned and unplanned hours.',
 o2b:(nm,h,p)=>` The biggest share came from ${nm}: ${h} hours, ${p}% of unplanned hours.`,o2n:' Split them by site and asset to see which ones pull the team off plan.',
-w2:(a,b)=>`The breakdown adds up to ${a} hours, more than the ${b} unplanned hours above.`,
+w2h:a=>`The site breakdown (${a} hours) is not shown, because unplanned hours are 0. Check one of the two.`,w2:(a,b)=>`The breakdown adds up to ${a} hours, more than the ${b} unplanned hours above.`,
 o3:(n,amt,up,top)=>n?`Across ${n} repair${n>1?'s':''}, today's estimates are ${amt} ${up?'above':'below'} the original quotes. ${top}`:'Enter at least one repair with both amounts.',
 o3s:(p,d,g)=>` Of the ${g?g+' in increases':'increase'}, about ${p} is price change and ${d} is extra damage.`,
 top:(nm,amt,p,m)=>`Largest increase: ${nm}, +${amt} (+${p}%)${m!=null?` after ${m} month${m===1?'':'s'}`:''}.`,noTop:'None of these repairs costs more than its original quote.',
@@ -373,7 +373,7 @@ k1:'الأعطال المتكررة',k2:'العمل غير المخطط',k3:'ا�
 o3sf:l=>` مصنّف خطر على السلامة: ${l}.`,o3sv:l=>` مصنّف يهدد استمرار الخدمة: ${l}.`,hDt:'ساعات التوقف',rDt:'ساعات التوقف',sortL:'ترتيب الأعطال المتكررة حسب',sortC:'تكلفة الإصلاح',sortT:'عدد المرات',
 dcL:'تكلفة ساعة التوقف (اختياري)',dcN:'استخدم هامش المساهمة الضائع في كل ساعة توقف (سعر البيع ناقص التكلفة المتغيرة)، وليس سعر البيع. الخسائر التي تحدث مرة مع كل عطل، مثل البضاعة التالفة أو تعويض الضيوف، مكانها خانة الخسارة الأخرى.',
 mNoDc:'أضف تكلفة ساعة التوقف لإظهار هذا البند',mNoDh:'أضف ساعات التوقف في صفوف الأعطال المتكررة',
-o1d:(h,a)=>` التوقف على هذه الأصول: ${h} ساعة${a?`، أي حوالي ${a} حسب تكلفة ساعة التوقف`:''}.`,
+o1d:(h,a)=>` التوقف على هذه الأصول: ${arH(h)}${a?`، أي حوالي ${a} حسب تكلفة ساعة التوقف`:''}.`,
 o1s:(s,n,N,a)=>n===N?` حسب الموقع، كل هذه الأصول في ${s}${a?`، بتكلفة ${a}`:''}.`:` حسب الموقع، أعلى موقع ${s}: ${n} من ${N} ${N>10?'أصلًا':'أصول'}${a?`، بتكلفة ${a}`:''}.`,
 o3z:n=>n===1?' إصلاح واحد بنفس رقم العرض الأصلي، ولم يُحسب.':` ${arR(n)} بنفس أرقام العروض الأصلية، ولم تُحسب.`,
 o3all0:n=>n===1?'هذا الإصلاح بنفس رقم العرض الأصلي، فلم يضف الانتظار شيئًا حتى الآن.':'هذه الإصلاحات بنفس أرقام العروض الأصلية، فلم يضف الانتظار شيئًا حتى الآن.',
@@ -393,7 +393,7 @@ x:{h:'ماذا تعني نتيجتك',m:'المعنى',a:'اسأل في الاج
  n1:'لا يوجد أصل تجاوز الحد. إذا كنت تتوقع غير ذلك، خفّض الحد، أو تأكد أن أوامر العمل المتكررة مسجلة على رمز الأصل نفسه.',
  d1:(a,c,b,k)=>`${a} الأكثر تكرارًا (${arT(c)})، و${b} الأعلى تكلفة (${k}). الاثنان يحتاجان مراجعة السبب قبل أي طلب استبدال.`,
  s1:(a,c,k)=>`${a} في المقدمة${k?' في التكرار والتكلفة':` بعدد ${arT(c)}`}. راجع السبب قبل أي طلب استبدال.`,
- h1:h=>` وتوقفت هذه الأصول ${h} ساعة.`,l1:a=>` وقدّرت خسائر أخرى بحوالي ${a} لهذه الأعطال. هذا تقديرك أنت، فكن مستعدًا لشرح طريقة حسابه.`,l1r:a=>` والخسائر الأخرى من سجلاتك تضيف حوالي ${a} لهذه الأعطال.`,l1c:a=>` وحسبت خسائر أخرى بحوالي ${a} لهذه الأعطال، والحسبة مطبوعة في التقرير.`,g1:(s,n)=>` منها ${n} في ${s}.`,
+ h1:h=>` وتوقفت هذه الأصول ${arH(h)}.`,l1:a=>` وقدّرت خسائر أخرى بحوالي ${a} لهذه الأعطال. هذا تقديرك أنت، فكن مستعدًا لشرح طريقة حسابه.`,l1r:a=>` والخسائر الأخرى من سجلاتك تضيف حوالي ${a} لهذه الأعطال.`,l1c:a=>` وحسبت خسائر أخرى بحوالي ${a} لهذه الأعطال، والحسبة مطبوعة في التقرير.`,g1:(s,n)=>` منها ${n} في ${s}.`,
  a1:['هل كان السبب نفسه في كل مرة؟','هل تم تحليل السبب الجذري، وما الذي تغير بعده؟'],p1:l=>`أوامر عمل ${l} بتواريخها وأسبابها وما تم تغييره.`,
  n2:'أدخل الساعات المخططة وغير المخططة لتظهر الملاحظات هنا.',
  m20:'لم تُدخل ساعات غير مخططة، فلا يوجد ما يمكن تقسيمه.',
@@ -432,9 +432,9 @@ sig:'\u2068Mohamed Alsaiiad · Operations & Maintenance\u2069. كل نتيجة �
 noName:i=>`أصل ${i} (بدون اسم)`,item:(n,c,k)=>`${n}: ${arT(c)}${k?'، '+k:''}`,
 o1:(n,t,l,by)=>n?`عدد الأصول التي تكرر فيها العطل نفسه أكثر من ${arT(t)}: ${n}${by==='c'?'، مرتبة حسب تكلفة الإصلاح':by==='t'?'، مرتبة حسب عدد المرات':''}. ${l}. ابحث عن السبب قبل الموافقة على الاستبدال.`:`لا يوجد أصل تكرر فيه العطل نفسه أكثر من ${arT(t)} في الأرقام المدخلة.`,
 o1c:a=>` تكلفة إصلاحها في 2026: ${a}.`,
-o2:(u,tot,sh,neg,T)=>T?`${u} من أصل ${tot} ساعة مسجلة (${sh}%) ذهبت لأعمال غير مخططة.${neg?' تم احتساب الساعات السالبة صفرًا.':''}`:'أدخل الساعات المخططة وغير المخططة.',
-o2b:(nm,h,p)=>` أكبر نصيب جاء من ${nm}: ${h} ساعة، أي ${p}% من الساعات غير المخططة.`,o2n:' قسّمها حسب الموقع والأصل لتعرف ما الذي يُخرج الفريق عن الخطة.',
-w2:(a,b)=>`مجموع التفصيل ${a} ساعة، وهو أكبر من ${b} ساعة غير مخططة في الأعلى.`,
+o2:(u,tot,sh,neg,T)=>T?`${u} من أصل ${arH(tot)} مسجلة (${sh}%) ذهبت لأعمال غير مخططة.${neg?' تم احتساب الساعات السالبة صفرًا.':''}`:'أدخل الساعات المخططة وغير المخططة.',
+o2b:(nm,h,p)=>` أكبر نصيب جاء من ${nm}: ${arH(h)}، أي ${p}% من الساعات غير المخططة.`,o2n:' قسّمها حسب الموقع والأصل لتعرف ما الذي يُخرج الفريق عن الخطة.',
+w2h:a=>`لم يُعرض تفصيل المواقع (${arH(a)})، لأن الساعات غير المخططة صفر. راجع أحد الرقمين.`,w2:(a,b)=>`مجموع التفصيل ${arH(a)}، وهو أكبر من ${arH(b)} غير مخططة في الأعلى.`,
 o3:(n,amt,up,top)=>n?`في ${arR(n)}، تقديرات اليوم ${up?'أعلى':'أقل'} من العروض الأصلية بمبلغ ${amt}. ${top}`:'أدخل إصلاحًا واحدًا على الأقل بالمبلغين.',
 o3s:(p,d,g)=>` من ${g?'إجمالي الزيادات ('+g+')':'هذه الزيادة'}: حوالي ${p} تغير في الأسعار و${d} ضرر إضافي.`,
 top:(nm,amt,p,m)=>`أكبر زيادة: ${nm}، بمبلغ ${amt} أي ${p}%${m!=null?` بعد ${arM(m)}`:''}.`,noTop:'لا يوجد إصلاح زادت تكلفته عن العرض الأصلي.',
@@ -442,7 +442,7 @@ c1s:(n,t)=>n?`${n} · أكثر من ${arT(t)}`:'لا يوجد',c2s:s=>`${s}% غ�
 brief:'تحضير ميزانية 2027: ثلاث نتائج من سجلات 2026',b:['الأعطال المتكررة','العمل غير المخطط','الإصلاحات المؤجلة']}};
 const SAR={a1:[['تشيلر CH-02',4,12000],['وحدة مناولة هواء AHU-03',2,3000],['مضخة P-07',3,18500],['مصعد L-01',1,900]],a2:[['الموقع أ / AHU-03',260],['الموقع ب / CH-02',190]],a3:[['تغيير حشوة برج التبريد','2026-02',38500,57000,6000],['ترقيع عزل السطح','2026-05',22000,26500,'']]};
 const SAMPLE={lang:'en',cur:'EGP',thr:2,a1:[['Chiller CH-02',4,12000],['AHU-03',2,3000],['Pump P-07',3,18500],['Lift L-01',1,900]],ph:1240,uh:760,hr:120,a2:[['Site A / AHU-03',260],['Site B / CH-02',190]],a3:[['Cooling tower fill replacement','2026-02',38500,57000,6000],['Roof membrane patching','2026-05',22000,26500,'']]};
-const arT=n=>n===1?'مرة واحدة':n===2?'مرتين':n>2&&n<11?n+' مرات':n+' مرة',arR=n=>n===1?'إصلاح واحد':n===2?'إصلاحين':n>2&&n<11?n+' إصلاحات':n+' إصلاحًا',arM=n=>n===1?'شهر':n===2?'شهرين':n>2&&n<11?n+' أشهر':n+' شهرًا';
+const arH=x=>{const n=num(x);return n===1?'ساعة واحدة':n===2?'ساعتين':n>2&&n<11?x+' ساعات':x+' ساعة'},arT=n=>n===1?'مرة واحدة':n===2?'مرتين':n>2&&n<11?n+' مرات':n+' مرة',arR=n=>n===1?'إصلاح واحد':n===2?'إصلاحين':n>2&&n<11?n+' إصلاحات':n+' إصلاحًا',arM=n=>n===1?'شهر':n===2?'شهرين':n>2&&n<11?n+' أشهر':n+' شهرًا';
 const KEY='yer27',cl=o=>JSON.parse(JSON.stringify(o));
 let S=cl(SAMPLE);
 const samp=lg=>lg==='ar'?SAR:SAMPLE;
@@ -515,7 +515,7 @@ function report(){const t=L(),R=window.__R;if(!R)return;const E=x=>esc(String(x)
  const rows1=R.fl.slice(0,8).map(r=>`<tr><td>${E(r.n)}</td>${aS?`<td>${E(r.s||'–')}</td>`:''}<td class="n">${r.c}×</td><td class="n">${r.k?E(money(r.k)):'–'}</td>${aH?`<td class="n">${r.h?fmt(r.h):'–'}</td>`:''}${aL?`<td class="n">${r.l?E(money(r.l*r.c)):'–'}</td>`:''}<td class="bar"><i style="width:${(vb(r)/mx1*100).toFixed(0)}%;background:#1E4656"></i></td></tr>`).join('')||`<tr><td colspan="${nc}" class="mute">${t.rNone}</td></tr>`;
  const pp=R.tot?R.p/R.tot*100:0,up=R.tot?R.u/R.tot*100:0;
  const bds=R.bd.slice().sort((a,b)=>b.h-a.h).slice(0,5),mx2=Math.max(1,...bds.map(r=>r.h));
- const rows2=bds.map(r=>`<tr><td>${E(r.n)}</td><td class="n">${fmt(r.h)}</td><td class="bar"><i style="width:${(r.h/mx2*100).toFixed(0)}%;background:#1E8A69"></i></td></tr>`).join('')||`<tr><td colspan="3" class="mute">${t.rNone}</td></tr>`;
+ const rows2=!R.u&&bds.length?'':bds.map(r=>`<tr><td>${E(r.n)}</td><td class="n">${fmt(r.h)}</td><td class="bar"><i style="width:${(r.h/mx2*100).toFixed(0)}%;background:#1E8A69"></i></td></tr>`).join('')||`<tr><td colspan="3" class="mute">${t.rNone}</td></tr>`;
  const aI=R.rs.some(r=>r.im),ir={safety:0,service:1,'':2};
  const rows3=R.rs.slice().sort((a,b)=>ir[a.im]-ir[b.im]||b.d-a.d).slice(0,6).map(r=>`<tr><td>${E(r.n)}</td>${aI?`<td>${r.im?`<span class="tg ${r.im}">${E(t.impS[r.im])}</span>`:''}</td>`:''}<td class="n">${r.d>0?'+':r.d<0?'−':''}${E(money(Math.abs(r.d)))}</td><td class="n">${r.d?(r.p>0?'+':'')+r.p.toFixed(0)+'%':'0%'}</td></tr>`).join('')||`<tr><td colspan="${aI?4:3}" class="mute">${t.rNone}</td></tr>`;
  const sgr={};R.fl.forEach(r=>{if(r.s){const g=sgr[r.s]||(sgr[r.s]={s:r.s,n:0,k:0});g.n++;g.k+=r.k||0}});const sgl=Object.values(sgr).sort((a,b)=>b.n-a.n||b.k-a.k);
@@ -533,7 +533,7 @@ function report(){const t=L(),R=window.__R;if(!R)return;const E=x=>esc(String(x)
  <div class="g2"><div class="pn"><h2 class="c2">02 · ${t.rP2}</h2>
   <div class="st"><i style="width:${pp.toFixed(1)}%;background:#9FD9C4"></i><i style="width:${up.toFixed(1)}%;background:#146B54"></i></div>
   <div class="lg"><span><em style="background:#9FD9C4"></em>${t.rPl} ${pp.toFixed(1)}%</span><span><em style="background:#146B54"></em>${t.rUn} ${up.toFixed(1)}%</span></div>
-  <div class="sm">${t.rSite}</div>${R.bsum>R.u?`<div class="wn">${E(t.w2(fmt(R.bsum),fmt(R.u)))}</div>`:''}<table><tbody>${rows2}</tbody></table></div>
+  <div class="sm">${t.rSite}</div>${!R.u&&R.bsum>0?`<div class="wn">${E(t.w2h(fmt(R.bsum)))}</div>`:R.bsum>R.u?`<div class="wn">${E(t.w2(fmt(R.bsum),fmt(R.u)))}</div>`:''}<table><tbody>${rows2}</tbody></table></div>
  <div class="pn"><h2 class="c3">03 · ${t.rP3}</h2><table><thead><tr><th>${t.rRep}</th>${aI?`<th>${t.c5}</th>`:''}<th class="n">${t.rChg}</th><th class="n">%</th></tr></thead><tbody>${rows3}</tbody></table>
   ${R.dmg>0?`<div class="st" style="margin-top:8px"><i style="width:${pr.toFixed(1)}%;background:#C98D84"></i><i style="width:${(100-pr).toFixed(1)}%;background:#7A2E2E"></i></div><div class="lg"><span><em style="background:#C98D84"></em>${t.rPrice} ${E(money(R.incSum-R.dmg))}</span><span><em style="background:#7A2E2E"></em>${t.rDmg} ${E(money(R.dmg))}</span></div>`:''}</div></div>
  <div class="pn nt"><h2>${t.rNotes}</h2><ol><li>${E(n1)}</li><li>${E(R.t2)}</li><li>${E(R.t3)}</li></ol><div class="dl">${t.rDec}: ______________________________________________</div></div>
