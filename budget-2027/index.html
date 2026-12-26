@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>2027 maintenance budget review</title>
 <meta name="claude:search" content="A bilingual English and Arabic calculator for a year-end maintenance review. You enter or paste repeat faults per asset with their cost, planned and unplanned labor hours by site, and old versus current repair quotes, and it shows three findings to copy into budget notes. Dark navy header with green accents and white cards, like a worksheet or budget prep tool.">
 <meta name="description" content="Free calculator in English and Arabic: repeat faults by asset, share of unplanned maintenance hours, and what deferred repairs cost now. Ready-to-copy notes for your 2027 budget meeting.">
@@ -69,7 +69,7 @@ header .note{color:#9FB6BF;margin-top:14px}
 main{padding:24px 0 10px;display:grid;gap:18px}
 .gd{background:var(--grbg);border:1.5px solid var(--tag);border-radius:16px;padding:16px 20px}
 .gd h2{margin:0 0 6px;font-size:18px}.gd ol{margin:0 0 12px;padding-inline-start:22px}.gd li{margin:4px 0}
-.gd button{background:var(--tag);color:var(--card);border:0;font-weight:700}
+.gd button{background:var(--tag);color:var(--card);border:0;font-weight:700}.gd #gdV{background:transparent;color:var(--ink);border:1.5px solid var(--tag)}#gdBox{margin-top:14px}#gdBox[hidden]{display:none}#vid{display:block;width:100%;max-width:420px;height:auto;aspect-ratio:4/5;border-radius:14px;background:#0F2E3C}
 .q{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 28px rgba(15,46,60,.10);overflow:hidden;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr)}
 .side{color:#fff;padding:20px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(160deg,#1E4656,#0F2E3C)}
 .q.g .side{background:linear-gradient(160deg,#1E8A69,#11593F)}
@@ -123,7 +123,7 @@ input[aria-invalid=true]{border-color:var(--w2);box-shadow:0 0 0 2px var(--w5)}
 #a1 .f6{grid-column:1/-1}#a3 .f4{grid-column:1/-1}#a3 .f5{grid-column:1/-1}.morex{display:inline-flex}#a1:not(.more) .f3,#a1:not(.more) .f4,#a1:not(.more) .f5,#a1:not(.more) .f6,#a3:not(.more) .f5{display:none}#a1 .x,#a3 .x{grid-column:1/-1;width:100%}#a1 .x::after,#a3 .x::after{content:attr(data-lbl);margin-inline-start:6px;font-size:14px}}
 </style>
 <main class="wrap"><p id="lnkE" class="lnk" role="alert" data-i="lnkBad" hidden></p><div id="lnk" class="lnk" hidden><p data-i="lnkT"></p><div class="acts"><button type="button" id="lnkKeep" data-i="lnkKeep"></button><button type="button" id="lnkBack" data-i="lnkBack"></button></div></div><nav id="secbar" class="secbar"><a href="#q1"></a><a href="#q2"></a><a href="#q3"></a><a href="#sum"></a></nav>
-<div class="gd" id="guide" role="region" aria-labelledby="gdH" hidden><h2 id="gdH" data-i="gdH"></h2><ol><li data-i="gd1"></li><li data-i="gd2"></li><li data-i="gd3"></li></ol><button type="button" id="gdOk" data-i="gdOk"></button></div>
+<div class="gd" id="guide" role="region" aria-labelledby="gdH" hidden><h2 id="gdH" data-i="gdH"></h2><ol><li data-i="gd1"></li><li data-i="gd2"></li><li data-i="gd3"></li></ol><div class="acts"><button type="button" id="gdOk" data-i="gdOk"></button><button type="button" id="gdV" data-i="gdV" aria-expanded="false" aria-controls="gdBox"></button></div><div id="gdBox" hidden><video id="vid" controls playsinline preload="none" width="1080" height="1350"></video><p class="note" id="vidE" role="alert" data-i="vidE" hidden></p></div></div>
 
 <section class="q" id="q1" aria-labelledby="t1">
 <div class="side"><b data-i="k1"></b><div class="big" id="s1"></div><small data-i="u1"></small></div>
@@ -327,7 +327,7 @@ o1s:(s,n,N,a)=>n===N?` By site, all ${N} are at ${s}${a?`, ${a}`:''}.`:` By site
 o3z:n=>` ${n===1?'One repair has':n+' repairs have'} the same figure as the original quote and ${n===1?'is':'are'} not counted.`,
 o3all0:n=>`${n===1?'This repair has':'These repairs have'} the same figure as the original quote, so waiting has added nothing yet.`,
 emptied:'Fields cleared. Enter your own figures.',how:'How to use',theme:v=>'Theme: '+({auto:'Auto',light:'Light',dark:'Dark'})[v],
-gdH:'Three steps',gd1:'These are sample figures. Press Start with empty fields, or edit them.',gd2:'Fill the three questions from your 2026 records, or paste from Excel.',gd3:'At the bottom you get the findings: copy them, or print the report for your budget meeting.',gdOk:'Got it',
+gdH:'Three steps',gd1:'These are sample figures. Press Start with empty fields, or edit them.',gd2:'Fill the three questions from your 2026 records, or paste from Excel.',gd3:'At the bottom you get the findings: copy them, or print the report for your budget meeting.',gdOk:'Got it',gdV:'Watch how it works (52 seconds)',vidT:'Walkthrough video. It has on-screen text and music, no speech.',vidE:'The video could not be played. Check your connection and try again. The three steps above cover the same ground.',
 explain:'Explain my result',explainHide:'Hide explanation',ask:'Ask Claude',askN:'Ask Claude copies the findings and opens Claude in a new tab. If you paste them there, they are sent to Claude. Nothing leaves this page by itself.',
 askP:'Below are three findings from our 2026 maintenance records. Help me prepare for the 2027 budget meeting: which questions management is likely to ask, what I should prepare, and how to order the priorities. Do not add any figures that are not in the text.',
 askOk:'Copied. Paste it in the Claude tab.',askFail:'Copy did not work. Press Copy notes, then paste in Claude.',jump:'See the findings ↓',
@@ -399,7 +399,7 @@ o1s:(s,n,N,a)=>n===N?` حسب الموقع، كل هذه الأصول في ${s}$
 o3z:n=>n===1?' إصلاح واحد بنفس رقم العرض الأصلي، ولم يُحسب.':` ${arR(n)} بنفس أرقام العروض الأصلية، ولم تُحسب.`,
 o3all0:n=>n===1?'هذا الإصلاح بنفس رقم العرض الأصلي، فلم يضف الانتظار شيئًا حتى الآن.':'هذه الإصلاحات بنفس أرقام العروض الأصلية، فلم يضف الانتظار شيئًا حتى الآن.',
 emptied:'تم تفريغ الخانات. أدخل أرقامك.',how:'طريقة الاستخدام',theme:v=>'المظهر: '+({auto:'تلقائي',light:'فاتح',dark:'داكن'})[v],
-gdH:'ثلاث خطوات',gd1:'هذه أرقام تجريبية. اضغط «ابدأ بخانات فارغة»، أو عدّل عليها.',gd2:'املأ الأسئلة الثلاثة من سجلات 2026، أو الصقها من Excel.',gd3:'في الأسفل تظهر النتائج: انسخها، أو اطبع التقرير لاجتماع الميزانية.',gdOk:'فهمت',
+gdH:'ثلاث خطوات',gd1:'هذه أرقام تجريبية. اضغط «ابدأ بخانات فارغة»، أو عدّل عليها.',gd2:'املأ الأسئلة الثلاثة من سجلات 2026، أو الصقها من Excel.',gd3:'في الأسفل تظهر النتائج: انسخها، أو اطبع التقرير لاجتماع الميزانية.',gdOk:'فهمت',gdV:'شاهد الشرح (52 ثانية)',vidT:'فيديو شرح الاستخدام. الكلام مكتوب على الشاشة مع موسيقى، بدون تعليق صوتي.',vidE:'تعذّر تشغيل الفيديو. تأكد من الاتصال وحاول مرة أخرى. الخطوات الثلاث أعلاه تشرح الاستخدام نفسه.',
 explain:'اشرح لي النتيجة',explainHide:'إخفاء الشرح',ask:'اسأل Claude',askN:'زر «اسأل Claude» ينسخ النتائج ويفتح Claude في نافذة جديدة. إذا لصقتها هناك فستُرسل إلى Claude. لا يخرج شيء من هذه الصفحة وحده.',
 askP:'هذه ثلاث نتائج من سجلات الصيانة لعام 2026. ساعدني في التحضير لاجتماع ميزانية 2027: ما الأسئلة المتوقعة من الإدارة، وما الذي يجب أن أجهزه، وكيف أرتب الأولويات. لا تضف أي أرقام غير موجودة في النص.',
 askOk:'تم النسخ. الصق النص في نافذة Claude.',askFail:'لم ينجح النسخ. اضغط «نسخ الملاحظات» ثم الصقها في Claude.',jump:'انتقل إلى النتائج ↓',
@@ -609,7 +609,10 @@ function explain(){const t=L(),X=t.x,R=window.__R;if(!R)return'';const ar=S.lang
 let TH='auto';try{TH=localStorage.getItem('yer27t')||'auto'}catch(e){}
 if(/^Apple/.test(navigator.vendor||'')&&navigator.maxTouchPoints>1)document.documentElement.classList.add('ios');
 function applyTheme(){if(TH==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=TH;const b=$('theme');if(b)b.textContent=L().theme(TH)}
-function showGuide(v){$('guide').hidden=!v}
+function vidOff(){const v=$('vid');v.pause();if(v.hasAttribute('src')){v.removeAttribute('src');v.load()}$('gdBox').hidden=true;$('vidE').hidden=true;$('gdV').setAttribute('aria-expanded','false')}
+function vidOn(){const v=$('vid'),l=S.lang==='ar'?'ar':'en';$('gdBox').hidden=false;$('vidE').hidden=true;$('gdV').setAttribute('aria-expanded','true');v.setAttribute('aria-label',L().vidT);v.poster=`guide-${l}.jpg`;v.src=`guide-${l}.mp4`;v.play().catch(()=>{});v.scrollIntoView({block:'nearest'})}
+$('vid').addEventListener('error',()=>{if($('vid').hasAttribute('src'))$('vidE').hidden=false});
+function showGuide(v){$('guide').hidden=!v;if(!v)vidOff()}
 function lcCalc(i){const a=document.querySelector(`[data-lq="${i}"]`),b=document.querySelector(`[data-lv="${i}"]`);if(badN(a)||badN(b))return{bad:L().calcBad};const q=num(a.value),v=num(b.value);if(q==null&&v==null)return null;if(q<0||v<0)return{bad:L().negC};if(q==null||v==null)return{bad:missT0([q==null?'lQ':'lV'])};return q*v>NMAX?{bad:L().calcBad}:{q,v,r:q*v}}
 const calcEl=['dcU','dcP','dcV','dcR','dcW','dcH'],missT0=a=>L().calcMiss(a.map(k=>L()[k].replace(/\s*\([^)]*\)\s*$/,'')).join(S.lang==='ar'?'، ':', '));
 function dcCalc(){if(calcEl.some(i=>badN($(i))))return{bad:L().calcBad};const [u,p,v,rv,w,h]=calcEl.map(i=>num($(i).value));if([u,p,v,w,h].some(x=>x!=null&&x<0))return{bad:L().negC};if(rv!=null&&(rv<0||rv>100))return{bad:L().pctBad};const M=[u,p,v],hasM=M.every(x=>x!=null),hasL=w!=null&&h!=null,ms=[];if(!hasM&&(rv!=null||M.some(x=>x!=null)))M.forEach((x,i)=>{if(x==null)ms.push(calcEl[i])});if(!hasL&&(w!=null||h!=null))ms.push(w==null?'dcW':'dcH');if(ms.length)return{bad:missT0(ms)};if(!hasM&&!hasL)return null;const pc=rv==null?100:Math.min(100,Math.max(0,rv)),parts=[];let r=0;if(hasM){const m=Math.max(0,p-v);r+=u*m*pc/100;parts.push((m?`${fmtI(u)} × (${fmtI(p)} − ${fmtI(v)})`:`${fmtI(u)} × 0`)+(pc<100?` × ${pc}%`:''))}if(hasL){r+=w*h;parts.push(`${fmtI(w)} × ${fmtI(h)}`)}if(r>NMAX)return{bad:L().calcBad};return{u,p,v,pc,w,h,r,note:hasM&&v>p?' '+L().mNeg:'',txt:'\u2066'+parts.join(' + ')+'\u2069'+eqS(r)+money(r)}}
@@ -657,8 +660,8 @@ document.addEventListener('click',e=>{const h=e.target.closest('a[href^="#"]');i
  else if(b.id==='reset'){keepU(t.emptied);S={lang:S.lang,cur:S.cur,pby:S.pby||'',pco:S.pco||'',thr:2,sort:'cost',ph:'',uh:'',hr:'',dc:'',a1:[['','','','','','','']],a2:[['','']],a3:[['','','','','','']]};load();save();$('cmsg').textContent=t.emptied}
  else if(b.id==='undo'){if(UN){const lg=S.lang;S=UN;S.lang=lg;hideU();load();save()}}
  else if(b.id==='clear'){const lg=S.lang;keepU(t.cleared);if(!LNK)try{localStorage.removeItem(KEY)}catch(err){}S=cl(SAMPLE);S.lang=lg;useSamp(lg);load();$('cmsg').textContent='';$('o1').textContent=t.cleared+' '+$('o1').textContent}
- else if(b.id==='lang'){const was=isSamp(S.lang);S.lang=S.lang==='ar'?'en':'ar';if(was)useSamp(S.lang);load();save()}
- else if(b.id==='preview'){report();document.body.classList.add('pv');$('report').setAttribute('aria-hidden','false');$('rpClose').focus()}
+ else if(b.id==='lang'){vidOff();const was=isSamp(S.lang);S.lang=S.lang==='ar'?'en':'ar';if(was)useSamp(S.lang);load();save()}
+ else if(b.id==='preview'){$('vid').pause();report();document.body.classList.add('pv');$('report').setAttribute('aria-hidden','false');$('rpClose').focus()}
  else if(b.id==='rpClose'){document.body.classList.remove('pv');$('report').setAttribute('aria-hidden','true');$('preview').focus()}
  else if(b.id==='rpPrint'){try{window.print()}catch(err){}}
  else if(b.id==='print'){const d=new Date();report();try{window.print()}catch(err){}}
@@ -669,6 +672,7 @@ document.addEventListener('click',e=>{const h=e.target.closest('a[href^="#"]');i
  else if(b.dataset.more){const k=b.dataset.more;moreSet(k,!$(k).classList.contains('more'))}
  else if(b.id==='theme'){TH=TH==='auto'?'light':TH==='light'?'dark':'auto';try{localStorage.setItem('yer27t',TH)}catch(err){}applyTheme()}
  else if(b.id==='how'){showGuide(true);$('guide').scrollIntoView({block:'start'});$('gdOk').focus()}
+ else if(b.id==='gdV'){if($('gdBox').hidden)vidOn();else vidOff()}
  else if(b.id==='gdOk'){showGuide(false);try{localStorage.setItem('yer27g','1')}catch(err){}$('how').focus()}
  else if(b.id==='explain'){const x=$('xp'),o=x.hidden;x.hidden=!o;if(o)x.innerHTML=explain();b.setAttribute('aria-expanded',String(o));b.textContent=o?t.explainHide:t.explain}
  else if(b.id==='ask'){const txt=t.askP+'\n\n'+$('brief').textContent.replace(/[\u2068\u2069]/g,'');const go=()=>{try{window.open('https://claude.ai/new','_blank','noopener')}catch(err){}};try{navigator.clipboard.writeText(txt).then(()=>{$('cmsg').textContent=t.askOk;go()},()=>{$('cmsg').textContent=t.askFail;go()})}catch(err){$('cmsg').textContent=t.askFail;go()}}
