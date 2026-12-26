@@ -261,7 +261,7 @@ input[aria-invalid=true]{border-color:var(--w2);box-shadow:0 0 0 2px var(--w5)}
 #report .mute{color:#5F707C}
 #report .nt ol{margin:0;padding-inline-start:16px}#report .nt li{margin-bottom:3px}
 #report .dl{margin-top:8px;color:#46596A}
-#report .sg{display:flex;justify-content:space-between;margin:12px 2px 8px;color:#0F2E3C}
+#report .sg{display:flex;justify-content:space-between;gap:20px;margin:12px 2px 8px;color:#0F2E3C}#report .dl,#report .sg>div{display:flex;align-items:baseline;gap:6px}#report .sg>div{flex:0 1 16em}#report .dl span,#report .sg span{flex:none}#report .ln{flex:1 1 0;min-width:0;max-width:25em;height:1em;border-bottom:1px solid currentColor}#report .sg .by{flex:1 1 auto;overflow-wrap:anywhere}
 #report .mr{display:grid;grid-template-columns:12em 1fr 9em;gap:10px;align-items:center;margin:5px 0}
 #report .mr .tr{height:12px;background:#EEF2F1;border-radius:6px;overflow:hidden}#report .mr .tr i{display:block;height:100%}
 #report .mr b{text-align:end;white-space:nowrap}#report .mr small{font-weight:400;color:#5F707C;white-space:normal}
@@ -306,7 +306,11 @@ button[disabled]{opacity:.45;cursor:not-allowed}
  #report table td,#report table th{padding-top:2px;padding-bottom:2px}
  #report .sg{margin:8px 2px 6px}
  #report .dense .pn{padding:7px 12px;margin-bottom:6px}#report .dense table td,#report .dense table th{padding-top:1px;padding-bottom:1px}#report .dense .nt li{font-size:10px;line-height:1.35}#report .dense .sg{margin:5px 2px 4px}#report .dense .dl{margin-top:4px}
- #report .sg,#report .rf{break-inside:avoid}#report .rf{break-before:avoid}
+ #report .tl,#report .kp,#report tr{break-inside:avoid}
+ #report .rh{padding:8px 14px}#report .kp div{padding:6px 11px}#report .kp span{font-size:25px;line-height:1.1}
+ #report .pn{padding:7px 11px;margin-bottom:6px}#report .g2 .pn{margin-bottom:5px}#report .g2{gap:6px}#report .kp{margin:5px 0}#report h2{margin:0 0 4px}
+ #report .dl{margin-top:5px}#report .sg{margin:6px 2px 5px}#report .rf{padding-top:3px}
+ .ios #report{font-size:9.4px!important}.ios #report .nt li{font-size:9px}.ios #report h1{font-size:20.5px}.ios #report h2{font-size:12px}.ios #report .kp span{font-size:21.5px}.ios #report .rk,.ios #report .rm,.ios #report .wn,.ios #report .chs{font-size:8.8px}.ios #report .kp b,.ios #report .kp small,.ios #report .lg,.ios #report .sm,.ios #report .tg{font-size:8.2px}.ios #report th,.ios #report .srct,.ios #report .mn{font-size:7.8px}.ios #report .rf{font-size:7.4px}.ios #report .pn{padding:6px 10px}
 }
 </style>
 <script>
@@ -585,9 +589,9 @@ function report(){const t=L(),R=window.__R;if(!R)return;const E=x=>esc(String(x)
   <div class="sm">${t.rSite}</div>${!R.neg&&!R.u&&R.bsum>0?`<div class="wn">${E(t.w2h(fmt(R.bsum)))}</div>`:''}<table><tbody>${rows2}${rows2?cut(5,R.bd.length,3):''}</tbody></table></div>
  <div class="pn"><h2 class="c3">03 · ${t.rP3}</h2><table><thead><tr><th>${t.rRep}</th>${aI?`<th>${t.c5}</th>`:''}<th class="n">${t.rChg}</th><th class="n">%</th></tr></thead><tbody>${rows3}${cut(6,R.rs.length,4)}</tbody></table>
   ${R.dmg>0&&!R.dmX.length?`<div class="st" style="margin-top:8px"><i style="width:${pr.toFixed(1)}%;background:#C98D84"></i><i style="width:${(100-pr).toFixed(1)}%;background:#7A2E2E"></i></div><div class="lg"><span><em style="background:#C98D84"></em>${t.rPrice} ${E(money(R.incSum-R.dmg))}</span><span><em style="background:#7A2E2E"></em>${t.rDmg} ${E(money(R.dmg))}</span></div>`:''}</div></div>
- <div class="pn nt"><h2>${t.rNotes}</h2><ol><li>${E(n1)}</li><li>${E(R.over?R.t2.replace(" "+t.w2(fmt(R.bsum),fmt(R.u)),""):R.t2)}</li><li>${E(R.t3)}</li></ol><div class="dl">${t.rDec}: ______________________________________________</div></div>
- <div class="sg"><div>${t.rPrep}: ${S.pby?E(S.pby):'______________________'}</div><div>${t.rAppr}: ______________________</div></div>
- <div class="rf">${t.rFoot}<br>${t.rIll}</div></div>`;$('report').querySelectorAll('table').forEach(tb=>{const h=[...tb.querySelectorAll('th')].map(x=>x.textContent);if(h.filter(Boolean).length>4){tb.classList.add('wd');tb.querySelectorAll('tbody tr').forEach(r=>{if(r.cells.length===h.length)[...r.cells].forEach((d,i)=>{if(h[i])d.dataset.l=h[i]})})}});}
+ <div class="tl"><div class="pn nt"><h2>${t.rNotes}</h2><ol><li>${E(n1)}</li><li>${E(R.over?R.t2.replace(" "+t.w2(fmt(R.bsum),fmt(R.u)),""):R.t2)}</li><li>${E(R.t3)}</li></ol><div class="dl"><span>${t.rDec}:</span><i class="ln"></i></div></div>
+ <div class="sg"><div>${S.pby?`<span class="by">${t.rPrep}: ${E(S.pby)}</span>`:`<span>${t.rPrep}:</span><i class="ln"></i>`}</div><div><span>${t.rAppr}:</span><i class="ln"></i></div></div>
+ <div class="rf">${t.rFoot} · ${t.rIll}</div></div></div>`;$('report').querySelectorAll('table').forEach(tb=>{const h=[...tb.querySelectorAll('th')].map(x=>x.textContent);if(h.filter(Boolean).length>4){tb.classList.add('wd');tb.querySelectorAll('tbody tr').forEach(r=>{if(r.cells.length===h.length)[...r.cells].forEach((d,i)=>{if(h[i])d.dataset.l=h[i]})})}});}
 addEventListener('beforeprint',()=>{if(!document.body.classList.contains('pv'))report()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('pv')){document.body.classList.remove('pv');$('preview').focus()}});
 function explain(){const t=L(),X=t.x,R=window.__R;if(!R)return'';const ar=S.lang==='ar',E=x=>esc(String(x));
@@ -603,6 +607,7 @@ function explain(){const t=L(),X=t.x,R=window.__R;if(!R)return'';const ar=S.lang
   m+=ri;b3=blk(t.b[2],m,[...rq,...X.a3(tp?tp.n:'')].slice(0,3),X.p3)}
  return `<h3>${E(X.h)}</h3>${b1}${b2}${b3}<div class="xf">${E(X.f)}</div>`}
 let TH='auto';try{TH=localStorage.getItem('yer27t')||'auto'}catch(e){}
+if(/^Apple/.test(navigator.vendor||'')&&navigator.maxTouchPoints>1)document.documentElement.classList.add('ios');
 function applyTheme(){if(TH==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=TH;const b=$('theme');if(b)b.textContent=L().theme(TH)}
 function showGuide(v){$('guide').hidden=!v}
 function lcCalc(i){const a=document.querySelector(`[data-lq="${i}"]`),b=document.querySelector(`[data-lv="${i}"]`);if(badN(a)||badN(b))return{bad:L().calcBad};const q=num(a.value),v=num(b.value);if(q==null&&v==null)return null;if(q<0||v<0)return{bad:L().negC};if(q==null||v==null)return{bad:missT0([q==null?'lQ':'lV'])};return q*v>NMAX?{bad:L().calcBad}:{q,v,r:q*v}}
